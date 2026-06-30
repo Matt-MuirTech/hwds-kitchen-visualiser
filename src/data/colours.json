@@ -1,0 +1,13 @@
+{
+  "_comment": "PLACEHOLDER starter set from the Holly Wood paint range — Matt to replace names/hex with the real range (full or starter). colourAdjustment is a price multiplier (likely 1.0 for all in Phase 1).",
+  "colours": [
+    { "name": "Chalk White", "hex": "#F2EFE9", "colourAdjustment": 1.0 },
+    { "name": "Stone Grey", "hex": "#C7C2B8", "colourAdjustment": 1.0 },
+    { "name": "Sage Green", "hex": "#9CA784", "colourAdjustment": 1.0 },
+    { "name": "Sea Mist", "hex": "#A9BFC0", "colourAdjustment": 1.0 },
+    { "name": "Navy Blue", "hex": "#2E3B4E", "colourAdjustment": 1.0 },
+    { "name": "Charcoal", "hex": "#3A3A3A", "colourAdjustment": 1.0 },
+    { "name": "Clay", "hex": "#B98E73", "colourAdjustment": 1.0 },
+    { "name": "Graphite Black", "hex": "#1F1F1F", "colourAdjustment": 1.0 }
+  ]
+}

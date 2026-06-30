@@ -1,0 +1,30 @@
+{
+  "_comment": "PLACEHOLDER handle types — Matt to confirm price adjustments (multiplier on the run total) and supply real silhouettes for the SVG. Types per claude.md: LIP/KNOB/CUP/PULL/SPACESHIP.",
+  "handles": {
+    "LIP": {
+      "name": "Lip / handleless",
+      "adjustment": 1.0,
+      "description": "Integrated lip pull — no hardware on the door face."
+    },
+    "KNOB": {
+      "name": "Knob",
+      "adjustment": 1.02,
+      "description": "A single round knob, classic on Shaker doors."
+    },
+    "CUP": {
+      "name": "Cup pull",
+      "adjustment": 1.03,
+      "description": "A half-moon cup, traditional drawer handle."
+    },
+    "PULL": {
+      "name": "Bar pull",
+      "adjustment": 1.04,
+      "description": "A straight bar handle, common on Modern slab doors."
+    },
+    "SPACESHIP": {
+      "name": "Spaceship",
+      "adjustment": 1.06,
+      "description": "A sculpted statement pull."
+    }
+  }
+}

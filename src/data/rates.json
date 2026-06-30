@@ -1,0 +1,19 @@
+{
+  "_comment": "PLACEHOLDER prices in ZAR ex-VAT — Matt to replace with real figures. basePrice[layout][size] is the indicative 'from' price for that fixed preset; islandPrice is added if an island is selected. vatRate per claude.md (South Africa 15%).",
+  "currency": "ZAR",
+  "vatRate": 0.15,
+  "basePrice": {
+    "single": { "small": 38000, "medium": 52000, "large": 68000 },
+    "lshape": { "small": 56000, "medium": 74000, "large": 95000 },
+    "galley": { "small": 50000, "medium": 66000, "large": 84000 },
+    "ushape": { "small": 72000, "medium": 92000, "large": 118000 },
+    "island": { "small": 60000, "medium": 80000, "large": 104000 }
+  },
+  "islandPrice": { "small": 18000, "medium": 26000, "large": 34000 },
+  "oakMultiplier": {
+    "_comment": "Oak treatment is the biggest finish price mover. none = painted only.",
+    "none": 1.0,
+    "accents": 1.12,
+    "full": 1.4
+  }
+}

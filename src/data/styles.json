@@ -1,0 +1,23 @@
+{
+  "_comment": "PLACEHOLDER style tiers — Matt to confirm multipliers. Modern is the 1.0 reference (per Phase-1-Spec / Trimble Connect range concept); Shaker and Inframe carry higher multipliers. 'feature' is the callout text for the StyleExample illustration.",
+  "styles": {
+    "shaker": {
+      "name": "Classic Shaker",
+      "multiplier": 1.15,
+      "description": "A framed door with a recessed flat centre panel. Traditional, the most common request.",
+      "feature": "Raised frame around a sunken panel"
+    },
+    "modern": {
+      "name": "Modern",
+      "multiplier": 1.0,
+      "description": "A flat slab door — no frame, no panel, smooth front. The cleanest, most contemporary look.",
+      "feature": "Flat slab, usually a bar handle or handleless"
+    },
+    "inframe": {
+      "name": "Modern Inframe",
+      "multiplier": 1.35,
+      "description": "Doors set flush inside the cabinet face frame with an even reveal all around. The most precise and most expensive.",
+      "feature": "Door inset flush with an even reveal gap"
+    }
+  }
+}

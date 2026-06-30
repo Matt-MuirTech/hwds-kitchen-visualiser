@@ -1,0 +1,133 @@
+/* App styles — injected into the Shadow root so the Shopify theme can't reach
+   in and this can't leak out (docs/Tech-Setup.md §2). Scoped under .hwds-kv. */
+
+.hwds-kv {
+  --bg: #faf8f4;
+  --ink: #2c2a26;
+  --muted: #8a857b;
+  --line: #e4dfd5;
+  --accent: #b08545;
+  --accent-ink: #5b4a30;
+  --card: #ffffff;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.05);
+
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hwds-kv *,
+.hwds-kv *::before,
+.hwds-kv *::after { box-sizing: border-box; }
+
+.hwds-kv h1 { font-size: 24px; margin: 0 0 4px; }
+.hwds-kv h2 { font-size: 19px; margin: 0 0 12px; }
+.hwds-kv h3 { font-size: 15px; margin: 0 0 8px; }
+.hwds-kv p { margin: 0 0 10px; }
+.hwds-kv .lede { color: var(--muted); margin-bottom: 18px; }
+.hwds-kv .muted { color: var(--muted); }
+.hwds-kv small { color: var(--muted); }
+
+/* Stepper */
+.hwds-kv .stepper { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.hwds-kv .step-chip {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card);
+}
+.hwds-kv .step-chip .num {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 12px;
+  background: var(--line); color: var(--ink);
+}
+.hwds-kv .step-chip.active { color: var(--ink); border-color: var(--accent); }
+.hwds-kv .step-chip.active .num { background: var(--accent); color: #fff; }
+.hwds-kv .step-chip.done .num { background: #6f8f5f; color: #fff; }
+
+/* Layout: choices + preview */
+.hwds-kv .stage { display: grid; grid-template-columns: 1fr; gap: 22px; }
+@media (min-width: 820px) {
+  .hwds-kv .stage.with-preview { grid-template-columns: 1.1fr 0.9fr; }
+}
+.hwds-kv .preview {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px; box-shadow: var(--shadow); align-self: start;
+}
+.hwds-kv .preview h3 { color: var(--muted); font-weight: 600; }
+
+/* Cards / option grids */
+.hwds-kv .grid { display: grid; gap: 12px; }
+.hwds-kv .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.hwds-kv .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 560px) { .hwds-kv .grid.cols-3 { grid-template-columns: 1fr; } }
+
+.hwds-kv .card {
+  text-align: left; background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 14px; padding: 14px; cursor: pointer; transition: border-color .12s, box-shadow .12s, transform .06s;
+  font: inherit; color: inherit; width: 100%;
+}
+.hwds-kv .card:hover { border-color: #cdc6b8; }
+.hwds-kv .card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(176, 133, 69, 0.15); }
+.hwds-kv .card .card-title { font-weight: 650; margin-bottom: 4px; }
+.hwds-kv .card .card-svg { background: #fbfaf7; border-radius: 10px; padding: 8px; margin-bottom: 8px; }
+
+/* Swatches */
+.hwds-kv .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.hwds-kv .swatch {
+  width: 46px; height: 46px; border-radius: 10px; cursor: pointer;
+  border: 2px solid var(--line); position: relative; padding: 0;
+}
+.hwds-kv .swatch.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(176, 133, 69, 0.18); }
+.hwds-kv .swatch-name { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* Pills (handles, oak) */
+.hwds-kv .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.hwds-kv .pill {
+  border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer; font: inherit; color: inherit;
+}
+.hwds-kv .pill.selected { border-color: var(--accent); background: #fbf4e8; }
+
+.hwds-kv .field-block { margin-bottom: 18px; }
+
+/* Nav */
+.hwds-kv .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.hwds-kv button.btn {
+  font: inherit; border-radius: 10px; padding: 11px 20px; cursor: pointer; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--ink);
+}
+.hwds-kv button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.hwds-kv button.btn.primary:disabled { opacity: .5; cursor: not-allowed; }
+.hwds-kv button.btn.ghost { background: transparent; }
+
+/* Estimate */
+.hwds-kv .price-head { font-size: 34px; font-weight: 720; letter-spacing: -.5px; }
+.hwds-kv .price-from { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.hwds-kv .lines { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.hwds-kv .lines td { padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.hwds-kv .lines td.amt { text-align: right; font-variant-numeric: tabular-nums; }
+.hwds-kv .lines tr.total td { border-bottom: none; font-weight: 700; font-size: 16px; padding-top: 12px; }
+.hwds-kv .disclaimer {
+  background: #fbf4e8; border: 1px solid #ecdcc0; color: var(--accent-ink);
+  border-radius: 10px; padding: 12px 14px; font-size: 13px; margin: 14px 0;
+}
+.hwds-kv .summary-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.hwds-kv .summary-chip { background: #f1ede5; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+
+/* Lead form */
+.hwds-kv form .row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 560px) { .hwds-kv form .row { grid-template-columns: 1fr; } }
+.hwds-kv label.lbl { display: block; font-size: 13px; margin-bottom: 4px; }
+.hwds-kv input.inp {
+  width: 100%; font: inherit; padding: 10px 12px; border: 1.5px solid var(--line);
+  border-radius: 10px; background: #fff; margin-bottom: 12px;
+}
+.hwds-kv input.inp:focus { outline: none; border-color: var(--accent); }
+.hwds-kv .form-msg { font-size: 14px; margin-top: 8px; }
+.hwds-kv .form-msg.ok { color: #4a7a3a; }
+.hwds-kv .form-msg.err { color: #b3402f; }

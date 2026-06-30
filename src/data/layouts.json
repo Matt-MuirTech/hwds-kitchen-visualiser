@@ -1,0 +1,175 @@
+{
+  "_comment": "PLACEHOLDER preset geometry — Matt to replace with real wall lengths and cabinet content. Each size is a fixed configuration. lengthMm = wall budget; slots are the units on that wall (floor row = everything except 'wall'; 'wall' = the row above). Slot ids are assigned in presets.ts.",
+  "minCabinetWidthMm": 300,
+  "cornerLegMm": 900,
+  "layouts": {
+    "single": {
+      "name": "Single run",
+      "description": "One straight wall of units. The simplest kitchen.",
+      "sizes": {
+        "small": {
+          "runs": [
+            {
+              "wall": "A",
+              "lengthMm": 2700,
+              "slots": [
+                { "type": "appliance", "applianceType": "sink", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "dishwasher", "widthMm": 600 },
+                { "type": "base", "widthMm": 500 },
+                { "type": "base", "widthMm": 400 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 500 }
+              ]
+            }
+          ]
+        },
+        "medium": {
+          "runs": [
+            {
+              "wall": "A",
+              "lengthMm": 3600,
+              "slots": [
+                { "type": "tall", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "sink", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "dishwasher", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 }
+              ]
+            }
+          ]
+        },
+        "large": {
+          "runs": [
+            {
+              "wall": "A",
+              "lengthMm": 4800,
+              "slots": [
+                { "type": "tall", "widthMm": 600 },
+                { "type": "tall", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "sink", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "dishwasher", "widthMm": 600 },
+                { "type": "base", "widthMm": 800 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 400 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "lshape": {
+      "name": "L-shape",
+      "description": "Two runs meeting at a corner. The most common request.",
+      "sizes": {
+        "small": {
+          "runs": [
+            {
+              "wall": "A",
+              "lengthMm": 2400,
+              "slots": [
+                { "type": "appliance", "applianceType": "sink", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "dishwasher", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 }
+              ]
+            },
+            {
+              "wall": "B",
+              "lengthMm": 1800,
+              "slots": [
+                { "type": "corner", "widthMm": 900 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 300 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 }
+              ]
+            }
+          ]
+        },
+        "medium": {
+          "runs": [
+            {
+              "wall": "A",
+              "lengthMm": 3000,
+              "slots": [
+                { "type": "appliance", "applianceType": "sink", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "dishwasher", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 }
+              ]
+            },
+            {
+              "wall": "B",
+              "lengthMm": 2400,
+              "slots": [
+                { "type": "corner", "widthMm": 900 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 300 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 }
+              ]
+            }
+          ]
+        },
+        "large": {
+          "runs": [
+            {
+              "wall": "A",
+              "lengthMm": 3600,
+              "slots": [
+                { "type": "tall", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "sink", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "appliance", "applianceType": "dishwasher", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 }
+              ]
+            },
+            {
+              "wall": "B",
+              "lengthMm": 3000,
+              "slots": [
+                { "type": "corner", "widthMm": 900 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 600 },
+                { "type": "base", "widthMm": 300 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 },
+                { "type": "wall", "widthMm": 600 }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

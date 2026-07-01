@@ -13,7 +13,6 @@ interface Props {
   apiUrl: string;
 }
 
-const OAK_LABEL = { none: 'Painted (no oak)', accents: 'Oak accents', full: 'Full oak' } as const;
 const EMPTY: LeadContact = { name: '', email: '', phone: '', area: '' };
 
 export function EstimateStep({ kitchen, apiUrl }: Props) {
@@ -64,7 +63,7 @@ export function EstimateStep({ kitchen, apiUrl }: Props) {
         <span className="summary-chip">{styles[kitchen.style].name}</span>
         <span className="summary-chip">{kitchen.finish.colour.name}</span>
         <span className="summary-chip">{handles[kitchen.finish.handle].name}</span>
-        <span className="summary-chip">{OAK_LABEL[kitchen.finish.oak]}</span>
+        <span className="summary-chip">{kitchen.finish.railSize}mm rail</span>
       </div>
 
       <div className="price-from">From — indicative</div>

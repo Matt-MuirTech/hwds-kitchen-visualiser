@@ -8,12 +8,13 @@ import {
   handleIds,
   handles,
   layouts,
+  railSizes,
   sizes,
   styleIds,
   styles,
 } from '../model/catalogue';
 import { buildKitchen, defaultFinish } from '../model/presets';
-import type { HandleType, LayoutId, OakTreatment, Size, Style } from '../model/types';
+import type { HandleType, LayoutId, RailSize, Size, Style } from '../model/types';
 import { KitchenDrawing } from '../svg/KitchenDrawing';
 import { StyleExample } from '../svg/StyleExample';
 import type { Selection } from './selection';
@@ -23,12 +24,6 @@ const SIZE_BLURB: Record<Size, string> = {
   medium: 'Standard family kitchen, ~3.6–4.2 m runs.',
   large: 'More storage, larger runs, ~4.8 m+.',
 };
-
-const OAK_OPTIONS: { value: OakTreatment; label: string; blurb: string }[] = [
-  { value: 'none', label: 'None', blurb: 'Painted only' },
-  { value: 'accents', label: 'Oak accents', blurb: 'Oak shelving / trim on selected units' },
-  { value: 'full', label: 'Full oak', blurb: 'All visible fronts in oak' },
-];
 
 export function LayoutStep({ sel, set }: StepProps) {
   return (
@@ -113,7 +108,7 @@ export function FinishStep({ sel, set }: StepProps) {
                 style={{ background: c.hex }}
                 title={c.name}
                 aria-label={c.name}
-                onClick={() => update({ colour: { name: c.name, hex: c.hex } })}
+                onClick={() => update({ colour: { name: c.name, hex: c.hex, ...(c.isOak ? { isOak: true } : {}) } })}
               />
               <div className="swatch-name">{c.name}</div>
             </div>
@@ -133,15 +128,15 @@ export function FinishStep({ sel, set }: StepProps) {
       </div>
 
       <div className="field-block">
-        <h3>Oak treatment</h3>
+        <h3>Shaker rail size</h3>
         <div className="pills">
-          {OAK_OPTIONS.map((o) => (
-            <button key={o.value} className={`pill ${finish.oak === o.value ? 'selected' : ''}`} onClick={() => update({ oak: o.value })} title={o.blurb}>
-              {o.label}
+          {railSizes.map((r) => (
+            <button key={r} className={`pill ${finish.railSize === r ? 'selected' : ''}`} onClick={() => update({ railSize: r as RailSize })}>
+              {r}mm
             </button>
           ))}
         </div>
-        <small>{OAK_OPTIONS.find((o) => o.value === finish.oak)?.blurb}</small>
+        <small>The width of the door's frame rail, applied across the kitchen. Choose Oak above for a full solid-oak kitchen.</small>
       </div>
     </div>
   );

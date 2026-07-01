@@ -1,20 +1,19 @@
 // Pricing — PURE functions, no React/SVG, fully unit-testable.
 //
-// Phase 1 is a preset LOOKUP (Phase-1-Spec §5):
-//   price = basePrice[layout][size]
-//         × styleMultiplier × oakMultiplier × handleAdjustment × colourAdjustment
-//         + islandPrice[size] (if island selected)
+// Interim model (until Matt fills the 109-type basePrice/elasticity in
+// pricing-config.json, which swaps in behind this same PriceBreakdown shape):
 //
-// Phase 2 swaps this implementation for the cabinet-packing engine + real unit
-// prices behind the SAME PriceBreakdown shape, so the estimate UI is unchanged.
+//   cabinetry = basePrice[layout][size] × styleMultiplier × colourAdj × handleAdj
+//   + worktop  (Teramo stone: run area m² × ratePerM2)
+//   + handles allowance
+//   + assembly/install (fraction of cabinetry)
+//   + island (if selected)
+//
+// "Oak" is a colour (its colourAdj carries the oak uplift) — NOT a separate
+// multiplier. VAT (15%) is added as its own line.
 
-import {
-  colourAdjustment,
-  handles,
-  rates,
-  styles,
-} from './catalogue';
-import type { Kitchen } from './types';
+import { colourAdjustment, handles, rates, styles } from './catalogue';
+import type { Kitchen, Run } from './types';
 
 export interface PriceLine {
   label: string;
@@ -25,100 +24,66 @@ export interface PriceLine {
 export interface PriceBreakdown {
   currency: string;
   lines: PriceLine[];
-  /** Subtotal of all lines, ex-VAT. */
   subtotal: number;
   vatRate: number;
   vat: number;
-  /** subtotal + vat, the headline "from" price. */
   total: number;
 }
 
 const round = (n: number) => Math.round(n);
 
-/**
- * Compute the indicative "from" price for a configured kitchen.
- * The returned breakdown is honest (each uplift shown) and sums to `total`.
- */
+/** Total worktop run length in metres (base + appliance + tall + corner span). */
+function worktopLengthM(runs: Run[]): number {
+  return runs.reduce((a, r) => a + r.lengthMm, 0) / 1000;
+}
+
+/** Compute the indicative "from" price for a configured kitchen. */
 export function priceKitchen(kitchen: Kitchen): PriceBreakdown {
-  const { layoutId, size, style, finish, island } = kitchen;
+  const { layoutId, size, style, finish, island, runs } = kitchen;
 
   const base = rates.basePrice[layoutId]?.[size];
-  if (base == null) {
-    throw new Error(`No base price for ${layoutId} / ${size}.`);
-  }
+  if (base == null) throw new Error(`No base price for ${layoutId} / ${size}.`);
 
   const styleMult = styles[style].multiplier;
-  const oakMult = rates.oakMultiplier[finish.oak];
   const handleAdj = handles[finish.handle].adjustment;
   const colourAdj = colourAdjustment(finish.colour.name);
+  const cabinetry = base * styleMult * colourAdj * handleAdj;
 
-  // Cabinetry total after all multipliers.
-  const cabinetry = base * styleMult * oakMult * handleAdj * colourAdj;
-
-  // Build an itemised, honest breakdown: base, then each uplift as its delta.
   const lines: PriceLine[] = [{ label: 'Cabinetry (base)', amount: round(base) }];
 
   const afterStyle = base * styleMult;
   if (styleMult !== 1) {
-    lines.push({
-      label: `${styles[style].name} style`,
-      amount: round(afterStyle - base),
-    });
+    lines.push({ label: `${styles[style].name} range`, amount: round(afterStyle - base) });
   }
-
-  const afterOak = afterStyle * oakMult;
-  if (oakMult !== 1) {
-    lines.push({ label: oakLabel(finish.oak), amount: round(afterOak - afterStyle) });
-  }
-
-  const afterHandle = afterOak * handleAdj;
-  if (handleAdj !== 1) {
-    lines.push({
-      label: `${handles[finish.handle].name} handles`,
-      amount: round(afterHandle - afterOak),
-    });
-  }
-
-  const afterColour = afterHandle * colourAdj;
+  const afterColour = afterStyle * colourAdj;
   if (colourAdj !== 1) {
-    lines.push({ label: `${finish.colour.name} finish`, amount: round(afterColour - afterHandle) });
+    lines.push({ label: `${finish.colour.name} finish`, amount: round(afterColour - afterStyle) });
   }
+  const afterHandle = afterColour * handleAdj;
+  if (handleAdj !== 1) {
+    lines.push({ label: `${handles[finish.handle].name} handles`, amount: round(afterHandle - afterColour) });
+  }
+  // Reconcile rounding so the cabinetry lines sum exactly to `cabinetry`.
+  const drift = round(cabinetry) - lines.reduce((a, l) => a + l.amount, 0);
+  if (drift !== 0) lines[0] = { ...lines[0], amount: lines[0].amount + drift };
 
-  // Reconcile any rounding drift so the lines sum exactly to the cabinetry total.
-  const linesSoFar = lines.reduce((a, l) => a + l.amount, 0);
-  const drift = round(cabinetry) - linesSoFar;
-  if (drift !== 0) {
-    lines[0] = { ...lines[0], amount: lines[0].amount + drift };
-  }
+  // Worktop — Teramo Quartz stone, area = run length × depth.
+  const areaM2 = worktopLengthM(runs) * rates.worktop.depthM;
+  lines.push({ label: 'Worktop (Teramo Quartz)', amount: round(areaM2 * rates.worktop.ratePerM2) });
+
+  // Handles allowance (hardware) + assembly/install.
+  lines.push({ label: 'Handles', amount: round(rates.handlesAllowance[size]) });
+  lines.push({ label: 'Assembly & install', amount: round(cabinetry * rates.installRate.fraction) });
 
   if (island) {
-    const islandAmt = rates.islandPrice[island.size];
-    lines.push({ label: `Island (${island.size})`, amount: round(islandAmt) });
+    lines.push({ label: `Island (${island.size})`, amount: round(rates.islandPrice[island.size]) });
   }
 
   const subtotal = lines.reduce((a, l) => a + l.amount, 0);
   const vat = round(subtotal * rates.vatRate);
   const total = subtotal + vat;
 
-  return {
-    currency: rates.currency,
-    lines,
-    subtotal,
-    vatRate: rates.vatRate,
-    vat,
-    total,
-  };
-}
-
-function oakLabel(oak: Kitchen['finish']['oak']): string {
-  switch (oak) {
-    case 'accents':
-      return 'Oak accents';
-    case 'full':
-      return 'Full oak fronts';
-    default:
-      return 'Oak treatment';
-  }
+  return { currency: rates.currency, lines, subtotal, vatRate: rates.vatRate, vat, total };
 }
 
 /** Format a rand amount for display, e.g. 52000 -> "R 52 000". */

@@ -6,7 +6,7 @@ describe('buildKitchen', () => {
   it('builds valid runs for every available layout × size', () => {
     for (const layoutId of availableLayoutIds) {
       for (const size of sizes) {
-        const k = buildKitchen(layoutId, size, 'shaker', defaultFinish());
+        const k = buildKitchen(layoutId, size, 'classic-shaker', defaultFinish());
         expect(k.runs.length).toBeGreaterThan(0);
         for (const run of k.runs) {
           // floor-row units must fit within the wall length budget

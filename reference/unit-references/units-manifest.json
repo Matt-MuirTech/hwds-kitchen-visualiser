@@ -1,0 +1,893 @@
+[
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-00",
+    "file": "units/modern-shaker/modern-shaker-00-1200x870.svg",
+    "width_mm": 1200,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 127
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-01",
+    "file": "units/modern-shaker/modern-shaker-01-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 56
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-02",
+    "file": "units/modern-shaker/modern-shaker-02-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 126
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-03",
+    "file": "units/modern-shaker/modern-shaker-03-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 74
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-04",
+    "file": "units/modern-shaker/modern-shaker-04-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 56
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-05",
+    "file": "units/modern-shaker/modern-shaker-05-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 108
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-06",
+    "file": "units/modern-shaker/modern-shaker-06-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 194
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-07",
+    "file": "units/modern-shaker/modern-shaker-07-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 148
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-08",
+    "file": "units/modern-shaker/modern-shaker-08-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 148
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-09",
+    "file": "units/modern-shaker/modern-shaker-09-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 102
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-10",
+    "file": "units/modern-shaker/modern-shaker-10-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 148
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-11",
+    "file": "units/modern-shaker/modern-shaker-11-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 194
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-12",
+    "file": "units/modern-shaker/modern-shaker-12-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 102
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-13",
+    "file": "units/modern-shaker/modern-shaker-13-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 148
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-14",
+    "file": "units/modern-shaker/modern-shaker-14-700x2100.svg",
+    "width_mm": 700,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 64
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-15",
+    "file": "units/modern-shaker/modern-shaker-15-600x770.svg",
+    "width_mm": 600,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 157
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-16",
+    "file": "units/modern-shaker/modern-shaker-16-600x770.svg",
+    "width_mm": 600,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 106
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-17",
+    "file": "units/modern-shaker/modern-shaker-17-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 59
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-18",
+    "file": "units/modern-shaker/modern-shaker-18-947x773.svg",
+    "width_mm": 947,
+    "height_mm": 773,
+    "category_guess": "base unit (door face)",
+    "line_count": 114
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-19",
+    "file": "units/modern-shaker/modern-shaker-19-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 56
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-20",
+    "file": "units/modern-shaker/modern-shaker-20-600x2000.svg",
+    "width_mm": 600,
+    "height_mm": 2000,
+    "category_guess": "tall unit",
+    "line_count": 56
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-21",
+    "file": "units/modern-shaker/modern-shaker-21-1000x2000.svg",
+    "width_mm": 1000,
+    "height_mm": 2000,
+    "category_guess": "tall unit",
+    "line_count": 108
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-22",
+    "file": "units/modern-shaker/modern-shaker-22-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 22
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-23",
+    "file": "units/modern-shaker/modern-shaker-23-1000x2000.svg",
+    "width_mm": 1000,
+    "height_mm": 2000,
+    "category_guess": "tall unit",
+    "line_count": 160
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-24",
+    "file": "units/modern-shaker/modern-shaker-24-600x2000.svg",
+    "width_mm": 600,
+    "height_mm": 2000,
+    "category_guess": "tall unit",
+    "line_count": 102
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-25",
+    "file": "units/modern-shaker/modern-shaker-25-1000x2000.svg",
+    "width_mm": 1000,
+    "height_mm": 2000,
+    "category_guess": "tall unit",
+    "line_count": 206
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-26",
+    "file": "units/modern-shaker/modern-shaker-26-168x770.svg",
+    "width_mm": 168,
+    "height_mm": 770,
+    "category_guess": "filler / pull-out",
+    "line_count": 170
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-27",
+    "file": "units/modern-shaker/modern-shaker-27-110x770.svg",
+    "width_mm": 110,
+    "height_mm": 770,
+    "category_guess": "filler / pull-out",
+    "line_count": 95
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-28",
+    "file": "units/modern-shaker/modern-shaker-28-200x770.svg",
+    "width_mm": 200,
+    "height_mm": 770,
+    "category_guess": "filler / pull-out",
+    "line_count": 180
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-29",
+    "file": "units/modern-shaker/modern-shaker-29-250x770.svg",
+    "width_mm": 250,
+    "height_mm": 770,
+    "category_guess": "filler / pull-out",
+    "line_count": 284
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-30",
+    "file": "units/modern-shaker/modern-shaker-30-2200x870.svg",
+    "width_mm": 2200,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 34
+  },
+  {
+    "style": "modern-shaker",
+    "id": "modern-shaker-31",
+    "file": "units/modern-shaker/modern-shaker-31-1106x505.svg",
+    "width_mm": 1106,
+    "height_mm": 505,
+    "category_guess": "accessory / low unit",
+    "line_count": 841
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-00",
+    "file": "units/modern-inset/modern-inset-00-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 135
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-01",
+    "file": "units/modern-inset/modern-inset-01-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 86
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-02",
+    "file": "units/modern-inset/modern-inset-02-632x770.svg",
+    "width_mm": 632,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 164
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-03",
+    "file": "units/modern-inset/modern-inset-03-700x2100.svg",
+    "width_mm": 700,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 76
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-04",
+    "file": "units/modern-inset/modern-inset-04-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 62
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-05",
+    "file": "units/modern-inset/modern-inset-05-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 114
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-06",
+    "file": "units/modern-inset/modern-inset-06-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 68
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-07",
+    "file": "units/modern-inset/modern-inset-07-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 102
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-08",
+    "file": "units/modern-inset/modern-inset-08-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 154
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-09",
+    "file": "units/modern-inset/modern-inset-09-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 191
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-10",
+    "file": "units/modern-inset/modern-inset-10-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 176
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-11",
+    "file": "units/modern-inset/modern-inset-11-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 96
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-12",
+    "file": "units/modern-inset/modern-inset-12-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 136
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-13",
+    "file": "units/modern-inset/modern-inset-13-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 136
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-14",
+    "file": "units/modern-inset/modern-inset-14-700x770.svg",
+    "width_mm": 700,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 148
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-15",
+    "file": "units/modern-inset/modern-inset-15-1000x770.svg",
+    "width_mm": 1000,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 114
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-16",
+    "file": "units/modern-inset/modern-inset-16-1070x770.svg",
+    "width_mm": 1070,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 120
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-17",
+    "file": "units/modern-inset/modern-inset-17-500x770.svg",
+    "width_mm": 500,
+    "height_mm": 770,
+    "category_guess": "base unit (door face)",
+    "line_count": 68
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-18",
+    "file": "units/modern-inset/modern-inset-18-110x770.svg",
+    "width_mm": 110,
+    "height_mm": 770,
+    "category_guess": "filler / pull-out",
+    "line_count": 95
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-19",
+    "file": "units/modern-inset/modern-inset-19-168x770.svg",
+    "width_mm": 168,
+    "height_mm": 770,
+    "category_guess": "filler / pull-out",
+    "line_count": 170
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-20",
+    "file": "units/modern-inset/modern-inset-20-250x770.svg",
+    "width_mm": 250,
+    "height_mm": 770,
+    "category_guess": "filler / pull-out",
+    "line_count": 284
+  },
+  {
+    "style": "modern-inset",
+    "id": "modern-inset-21",
+    "file": "units/modern-inset/modern-inset-21-200x770.svg",
+    "width_mm": 200,
+    "height_mm": 770,
+    "category_guess": "filler / pull-out",
+    "line_count": 180
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-00",
+    "file": "units/inframe/inframe-00-800x2100.svg",
+    "width_mm": 800,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 190
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-01",
+    "file": "units/inframe/inframe-01-800x2100.svg",
+    "width_mm": 800,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 196
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-02",
+    "file": "units/inframe/inframe-02-800x2100.svg",
+    "width_mm": 800,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 36
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-03",
+    "file": "units/inframe/inframe-03-500x870.svg",
+    "width_mm": 500,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 58
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-04",
+    "file": "units/inframe/inframe-04-864x870.svg",
+    "width_mm": 864,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 264
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-05",
+    "file": "units/inframe/inframe-05-700x2100.svg",
+    "width_mm": 700,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 58
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-06",
+    "file": "units/inframe/inframe-06-700x2100.svg",
+    "width_mm": 700,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 70
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-07",
+    "file": "units/inframe/inframe-07-800x2100.svg",
+    "width_mm": 800,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 190
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-08",
+    "file": "units/inframe/inframe-08-1200x870.svg",
+    "width_mm": 1200,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 127
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-09",
+    "file": "units/inframe/inframe-09-800x870.svg",
+    "width_mm": 800,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 116
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-10",
+    "file": "units/inframe/inframe-10-1270x870.svg",
+    "width_mm": 1270,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 81
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-11",
+    "file": "units/inframe/inframe-11-650x870.svg",
+    "width_mm": 650,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 70
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-12",
+    "file": "units/inframe/inframe-12-840x870.svg",
+    "width_mm": 840,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 156
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-13",
+    "file": "units/inframe/inframe-13-900x870.svg",
+    "width_mm": 900,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 190
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-14",
+    "file": "units/inframe/inframe-14-500x870.svg",
+    "width_mm": 500,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 104
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-15",
+    "file": "units/inframe/inframe-15-600x870.svg",
+    "width_mm": 600,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 153
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-16",
+    "file": "units/inframe/inframe-16-700x870.svg",
+    "width_mm": 700,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 144
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-17",
+    "file": "units/inframe/inframe-17-700x870.svg",
+    "width_mm": 700,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 126
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-18",
+    "file": "units/inframe/inframe-18-600x870.svg",
+    "width_mm": 600,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 114
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-19",
+    "file": "units/inframe/inframe-19-800x870.svg",
+    "width_mm": 800,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 186
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-20",
+    "file": "units/inframe/inframe-20-800x870.svg",
+    "width_mm": 800,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 98
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-21",
+    "file": "units/inframe/inframe-21-800x870.svg",
+    "width_mm": 800,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 130
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-22",
+    "file": "units/inframe/inframe-22-1023x2100.svg",
+    "width_mm": 1023,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 250
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-23",
+    "file": "units/inframe/inframe-23-1023x2100.svg",
+    "width_mm": 1023,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 302
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-24",
+    "file": "units/inframe/inframe-24-1017x2100.svg",
+    "width_mm": 1017,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 221
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-25",
+    "file": "units/inframe/inframe-25-1047x2100.svg",
+    "width_mm": 1047,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 284
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-26",
+    "file": "units/inframe/inframe-26-1017x2100.svg",
+    "width_mm": 1017,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 174
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-27",
+    "file": "units/inframe/inframe-27-1023x2100.svg",
+    "width_mm": 1023,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 220
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-28",
+    "file": "units/inframe/inframe-28-614x2100.svg",
+    "width_mm": 614,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 128
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-29",
+    "file": "units/inframe/inframe-29-614x2100.svg",
+    "width_mm": 614,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 175
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-30",
+    "file": "units/inframe/inframe-30-614x2100.svg",
+    "width_mm": 614,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 98
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-31",
+    "file": "units/inframe/inframe-31-614x2100.svg",
+    "width_mm": 614,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 145
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-32",
+    "file": "units/inframe/inframe-32-1650x790.svg",
+    "width_mm": 1650,
+    "height_mm": 790,
+    "category_guess": "base unit (door face)",
+    "line_count": 34
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-33",
+    "file": "units/inframe/inframe-33-2000x870.svg",
+    "width_mm": 2000,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 101
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-34",
+    "file": "units/inframe/inframe-34-600x2100.svg",
+    "width_mm": 600,
+    "height_mm": 2100,
+    "category_guess": "tall unit",
+    "line_count": 24
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-35",
+    "file": "units/inframe/inframe-35-800x700.svg",
+    "width_mm": 800,
+    "height_mm": 700,
+    "category_guess": "wall unit",
+    "line_count": 114
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-36",
+    "file": "units/inframe/inframe-36-1500x700.svg",
+    "width_mm": 1500,
+    "height_mm": 700,
+    "category_guess": "wall unit",
+    "line_count": 218
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-37",
+    "file": "units/inframe/inframe-37-400x700.svg",
+    "width_mm": 400,
+    "height_mm": 700,
+    "category_guess": "wall unit",
+    "line_count": 68
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-38",
+    "file": "units/inframe/inframe-38-100x870.svg",
+    "width_mm": 100,
+    "height_mm": 870,
+    "category_guess": "filler / pull-out",
+    "line_count": 34
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-39",
+    "file": "units/inframe/inframe-39-150x870.svg",
+    "width_mm": 150,
+    "height_mm": 870,
+    "category_guess": "filler / pull-out",
+    "line_count": 97
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-40",
+    "file": "units/inframe/inframe-40-300x870.svg",
+    "width_mm": 300,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 286
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-41",
+    "file": "units/inframe/inframe-41-200x870.svg",
+    "width_mm": 200,
+    "height_mm": 870,
+    "category_guess": "filler / pull-out",
+    "line_count": 160
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-42",
+    "file": "units/inframe/inframe-42-150x870.svg",
+    "width_mm": 150,
+    "height_mm": 870,
+    "category_guess": "filler / pull-out",
+    "line_count": 56
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-43",
+    "file": "units/inframe/inframe-43-300x870.svg",
+    "width_mm": 300,
+    "height_mm": 870,
+    "category_guess": "base unit",
+    "line_count": 201
+  },
+  {
+    "style": "inframe",
+    "id": "inframe-44",
+    "file": "units/inframe/inframe-44-250x870.svg",
+    "width_mm": 250,
+    "height_mm": 870,
+    "category_guess": "filler / pull-out",
+    "line_count": 182
+  }
+]

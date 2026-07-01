@@ -5,6 +5,7 @@
 // later touches nothing downstream.
 
 import { layouts } from './catalogue';
+import { inferUnitType } from './units';
 import type {
   Finish,
   Kitchen,
@@ -20,7 +21,7 @@ export function defaultFinish(): Finish {
   return {
     colour: { name: 'Chalk White', hex: '#F2EFE9' },
     handle: 'PULL',
-    oak: 'none',
+    railSize: 20,
   };
 }
 
@@ -45,12 +46,16 @@ export function buildKitchen(
   }
 
   const runs: Run[] = preset.runs.map((rawRun) => {
-    const slots: Slot[] = rawRun.slots.map((s, i) => ({
-      id: `${layoutId}-${size}-${rawRun.wall}-${i}`,
-      type: s.type,
-      widthMm: s.widthMm,
-      ...(s.applianceType ? { applianceType: s.applianceType } : {}),
-    }));
+    const slots: Slot[] = rawRun.slots.map((s, i) => {
+      const ut = inferUnitType(s.type, s.applianceType, s.widthMm);
+      return {
+        id: `${layoutId}-${size}-${rawRun.wall}-${i}`,
+        type: s.type,
+        widthMm: s.widthMm,
+        ...(s.applianceType ? { applianceType: s.applianceType } : {}),
+        ...(ut ? { unitKey: ut.key, label: ut.label } : {}),
+      };
+    });
     return {
       id: `${layoutId}-${size}-${rawRun.wall}`,
       wall: rawRun.wall,

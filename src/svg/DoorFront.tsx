@@ -1,12 +1,15 @@
-// DoorFront — renders ONE cabinet front (door/drawer/tall) in elevation.
-//
-// This is the single piece of drawing logic shared by the full kitchen drawing
-// and the style examples, so a Shaker door looks identical everywhere. All
-// coordinates are in millimetres (the parent SVG sets a mm viewBox).
+// DoorFront — renders ONE cabinet face (door / double door / drawers) in
+// elevation, reproducing each style's REAL construction (measured from the HWDS
+// CAD units in reference/unit-references/):
+//   • Classic Shaker (inframe): 32mm face frame, inset doors, knobs top-inner.
+//   • Modern Inset: 16mm face frame, inset doors.
+//   • Modern (modern-shaker): overlay doors, thin gap, no face frame.
+// Shared by the kitchen drawing and the style examples. Coordinates in mm.
 
-import type { HandleType, OakTreatment, Style } from '../model/types';
+import type { HandleType, Style } from '../model/types';
+import { STYLE_GEOM, DOUBLE_DOOR_ABOVE_MM, drawerCount } from '../model/styleGeometry';
 import { darken, lighten } from './helpers';
-import { OAK_ACCENT_FILL, OAK_FILL } from './Defs';
+import { OAK_FILL } from './Defs';
 
 interface DoorFrontProps {
   x: number;
@@ -16,160 +19,145 @@ interface DoorFrontProps {
   style: Style;
   colourHex: string;
   handle: HandleType;
-  oak: OakTreatment;
-  /** Which edge the handle sits on — top for base units, bottom for wall units. */
-  handleEdge?: 'top' | 'bottom';
-  /** Drawer fronts get a centred handle; doors get an edge handle. */
-  drawer?: boolean;
+  /** Shaker rail (panel) width in mm — the user's whole-kitchen rail choice. */
+  railMm: number;
+  frontIsOak?: boolean;
+  /** Catalogue key — decides door vs drawers and drawer count. */
+  unitKey?: string;
+  /** Force a specific number of drawer fronts (e.g. sink base = 1). */
+  forceDrawers?: number;
 }
 
-const HANDLE_METAL = '#7c7f86';
-const HANDLE_METAL_DARK = '#4f5258';
+const METAL = '#7c7f86';
+const METAL_DARK = '#4f5258';
+const OAK_BORDER = '#7a5326';
 
-export function DoorFront({
-  x,
-  y,
-  width,
-  height,
-  style,
-  colourHex,
-  handle,
-  oak,
-  handleEdge = 'top',
-  drawer = false,
-}: DoorFrontProps) {
-  const fill = oak === 'full' ? OAK_FILL : colourHex;
-  const border = oak === 'full' ? '#7a5326' : darken(colourHex, 0.22);
+export function DoorFront({ x, y, width: w, height: h, style, colourHex, handle, railMm, frontIsOak = false, unitKey, forceDrawers }: DoorFrontProps) {
+  const g = STYLE_GEOM[style];
+  const doorFill = frontIsOak ? OAK_FILL : colourHex;
+  const border = frontIsOak ? OAK_BORDER : darken(colourHex, 0.22);
+  const carcassShadow = darken(colourHex, 0.5);
+
+  // Opening = the area the doors/drawers sit in (inside the face frame).
+  const fm = g.framed ? g.frameMm : 0;
+  const ox = x + fm;
+  const oy = y + fm;
+  const ow = w - fm * 2;
+  const oh = h - fm * 2;
+
+  const drawers = forceDrawers ?? drawerCount(unitKey);
+  const ctx = { style, g, doorFill, colourHex, border, carcassShadow, handle, railMm, frontIsOak };
 
   return (
     <g>
-      {styleBody(style, x, y, width, height, fill, colourHex, border)}
-      {oak === 'accents' && (
-        // Oak accent rail along the top of the front.
-        <rect x={x} y={y} width={width} height={36} fill={OAK_ACCENT_FILL} stroke="#7a5326" strokeWidth={2} />
+      {/* Face frame (framed styles) or a plain outer border (overlay). */}
+      {g.framed ? (
+        <>
+          <rect x={x} y={y} width={w} height={h} fill={doorFill} stroke={border} strokeWidth={4} />
+          <rect x={ox} y={oy} width={ow} height={oh} fill={carcassShadow} />
+        </>
+      ) : (
+        <rect x={x} y={y} width={w} height={h} fill={carcassShadow} stroke={border} strokeWidth={3} />
       )}
-      {renderHandle(handle, x, y, width, height, handleEdge, drawer)}
+
+      {drawers > 0
+        ? renderDrawers(ctx, ox, oy, ow, oh, drawers)
+        : renderDoors(ctx, ox, oy, ow, oh)}
     </g>
   );
 }
 
-function styleBody(
-  style: Style,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  fill: string,
-  colourHex: string,
-  border: string,
-) {
-  if (style === 'modern') {
-    // Flat slab — single front, a soft top highlight to read as a smooth face.
-    return (
-      <g>
-        <rect x={x} y={y} width={w} height={h} fill={fill} stroke={border} strokeWidth={4} />
-        <line x1={x + 6} y1={y + 8} x2={x + w - 6} y2={y + 8} stroke={lighten(colourHex, 0.25)} strokeWidth={3} opacity={0.6} />
-      </g>
-    );
-  }
+interface Ctx {
+  style: Style;
+  g: (typeof STYLE_GEOM)[Style];
+  doorFill: string;
+  colourHex: string;
+  border: string;
+  carcassShadow: string;
+  handle: HandleType;
+  railMm: number;
+  frontIsOak: boolean;
+}
 
-  if (style === 'inframe') {
-    // Door set flush inside the carcass frame, with an even reveal gap all round.
-    const reveal = Math.min(18, Math.min(w, h) * 0.06);
-    return (
-      <g>
-        {/* carcass frame / shadow gap */}
-        <rect x={x} y={y} width={w} height={h} fill={darken(colourHex, 0.45)} stroke={darken(colourHex, 0.5)} strokeWidth={3} />
-        {/* the inset door */}
-        <rect
-          x={x + reveal}
-          y={y + reveal}
-          width={w - reveal * 2}
-          height={h - reveal * 2}
-          fill={fill}
-          stroke={border}
-          strokeWidth={3}
-        />
-      </g>
-    );
-  }
+function renderDoors(ctx: Ctx, ox: number, oy: number, ow: number, oh: number) {
+  const nDoors = ow > DOUBLE_DOOR_ABOVE_MM ? 2 : 1;
+  const { g } = ctx;
+  const stile = g.framed ? g.frameMm : g.gapMm; // gap/mullion between two doors
+  const cellW = (ow - (nDoors - 1) * stile) / nDoors;
 
-  // Shaker — framed door with a recessed flat centre panel.
-  const inset = Math.min(80, Math.min(w, h) * 0.16);
+  const leaves = [];
+  for (let i = 0; i < nDoors; i++) {
+    const cx = ox + i * (cellW + stile);
+    const handleSide = nDoors === 1 ? 'right' : i === 0 ? 'right' : 'left';
+    leaves.push(<Leaf key={i} ctx={ctx} x={cx} y={oy} w={cellW} h={oh} handleSide={handleSide} />);
+  }
+  return <g>{leaves}</g>;
+}
+
+function renderDrawers(ctx: Ctx, ox: number, oy: number, ow: number, oh: number, n: number) {
+  const { g } = ctx;
+  const gap = g.framed ? g.revealMm : g.gapMm;
+  const bandH = (oh - (n - 1) * gap) / n;
+  const bands = [];
+  for (let i = 0; i < n; i++) {
+    const by = oy + i * (bandH + gap);
+    bands.push(<Leaf key={i} ctx={ctx} x={ox} y={by} w={ow} h={bandH} handleSide="center" drawer />);
+  }
+  return <g>{bands}</g>;
+}
+
+/** A single door/drawer leaf: inset-or-overlay front + shaker panel + handle. */
+function Leaf({ ctx, x, y, w, h, handleSide, drawer = false }: { ctx: Ctx; x: number; y: number; w: number; h: number; handleSide: 'left' | 'right' | 'center'; drawer?: boolean }) {
+  const { g, doorFill, colourHex, border, handle, railMm, frontIsOak } = ctx;
+  // Inset styles set the door in with a reveal; overlay fills the cell.
+  const r = g.framed ? g.revealMm : 0;
+  const dx = x + r, dy = y + r, dw = w - r * 2, dh = h - r * 2;
+
+  // Shaker panel inside the leaf (skip for very short drawer fronts).
+  const rail = Math.min(railMm, dw * 0.32, dh * 0.4);
+  const showPanel = dh > 90 && rail >= 6;
+  const panelFill = frontIsOak ? doorFill : darken(colourHex, 0.05);
+  const panelStroke = frontIsOak ? OAK_BORDER : darken(colourHex, 0.28);
+
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} fill={fill} stroke={border} strokeWidth={4} />
-      <rect
-        x={x + inset}
-        y={y + inset}
-        width={w - inset * 2}
-        height={h - inset * 2}
-        fill={darken(colourHex, 0.05)}
-        stroke={darken(colourHex, 0.28)}
-        strokeWidth={3}
-      />
-      {/* inner shadow line, top + left, to read as a sunken panel */}
-      <path
-        d={`M ${x + inset} ${y + h - inset} L ${x + inset} ${y + inset} L ${x + w - inset} ${y + inset}`}
-        fill="none"
-        stroke={darken(colourHex, 0.35)}
-        strokeWidth={2}
-        opacity={0.7}
-      />
+      <rect x={dx} y={dy} width={dw} height={dh} fill={doorFill} stroke={border} strokeWidth={3} />
+      {!g.framed && !frontIsOak && <line x1={dx + 5} y1={dy + 6} x2={dx + dw - 5} y2={dy + 6} stroke={lighten(colourHex, 0.25)} strokeWidth={2} opacity={0.5} />}
+      {showPanel && (
+        <rect x={dx + rail} y={dy + rail} width={dw - rail * 2} height={dh - rail * 2} fill={panelFill} stroke={panelStroke} strokeWidth={2} />
+      )}
+      {handle !== 'LIP'
+        ? drawKnob(handle, handlePoint(g, dx, dy, dw, dh, handleSide, drawer), drawer)
+        : <rect x={dx + 6} y={dy + 4} width={dw - 12} height={12} rx={4} fill={darken('#888888', 0.2)} opacity={0.5} />}
     </g>
   );
 }
 
-function renderHandle(
-  handle: HandleType,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  edge: 'top' | 'bottom',
-  drawer: boolean,
-) {
-  const hy = edge === 'top' ? y + 70 : y + h - 70;
-  const hx = drawer ? x + w / 2 : x + w - 70;
+function handlePoint(g: (typeof STYLE_GEOM)[Style], dx: number, dy: number, dw: number, dh: number, side: 'left' | 'right' | 'center', drawer: boolean): { cx: number; cy: number } {
+  if (drawer || side === 'center') return { cx: dx + dw / 2, cy: dy + Math.min(g.knobFromTopMm, dh / 2) };
+  const cx = side === 'right' ? dx + dw - g.knobInsetMm : dx + g.knobInsetMm;
+  return { cx, cy: dy + g.knobFromTopMm };
+}
 
+function drawKnob(handle: HandleType, p: { cx: number; cy: number }, drawer: boolean) {
+  const { cx, cy } = p;
   switch (handle) {
-    case 'LIP':
-      // Handleless — a slim integrated lip along the relevant edge.
-      return (
-        <rect
-          x={x + 8}
-          y={edge === 'top' ? y + 6 : y + h - 20}
-          width={w - 16}
-          height={14}
-          rx={4}
-          fill={darken('#888888', 0.2)}
-          opacity={0.55}
-        />
-      );
     case 'KNOB':
-      return <circle cx={hx} cy={hy} r={20} fill={HANDLE_METAL} stroke={HANDLE_METAL_DARK} strokeWidth={3} />;
+      return <circle cx={cx} cy={cy} r={15} fill={METAL} stroke={METAL_DARK} strokeWidth={2} />;
     case 'CUP':
-      return (
-        <path
-          d={`M ${hx - 48} ${hy} a 48 30 0 0 0 96 0`}
-          fill={HANDLE_METAL}
-          stroke={HANDLE_METAL_DARK}
-          strokeWidth={3}
-        />
-      );
-    case 'PULL': {
-      // Bar — vertical on doors, horizontal on drawers.
-      if (drawer) {
-        return <rect x={hx - 90} y={hy - 9} width={180} height={18} rx={9} fill={HANDLE_METAL} stroke={HANDLE_METAL_DARK} strokeWidth={2} />;
-      }
-      return <rect x={hx - 9} y={hy - 90 + (edge === 'top' ? 90 : -90)} width={18} height={180} rx={9} fill={HANDLE_METAL} stroke={HANDLE_METAL_DARK} strokeWidth={2} />;
-    }
+      return <path d={`M ${cx - 42} ${cy} a 42 26 0 0 0 84 0`} fill={METAL} stroke={METAL_DARK} strokeWidth={2} />;
+    case 'PULL':
+      return drawer
+        ? <rect x={cx - 80} y={cy - 8} width={160} height={16} rx={8} fill={METAL} stroke={METAL_DARK} strokeWidth={2} />
+        : <rect x={cx - 8} y={cy} width={16} height={150} rx={8} fill={METAL} stroke={METAL_DARK} strokeWidth={2} />;
     case 'SPACESHIP':
       return (
         <g>
-          <rect x={hx - 70} y={hy - 14} width={140} height={28} rx={14} fill={HANDLE_METAL} stroke={HANDLE_METAL_DARK} strokeWidth={2} />
-          <circle cx={hx} cy={hy} r={8} fill={HANDLE_METAL_DARK} />
+          <rect x={cx - 60} y={cy - 12} width={120} height={24} rx={12} fill={METAL} stroke={METAL_DARK} strokeWidth={2} />
+          <circle cx={cx} cy={cy} r={7} fill={METAL_DARK} />
         </g>
       );
+    default:
+      return null;
   }
 }

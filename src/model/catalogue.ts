@@ -14,7 +14,6 @@ import type {
   Colour,
   HandleType,
   LayoutId,
-  OakTreatment,
   Size,
   SlotType,
   Style,
@@ -52,11 +51,16 @@ export const sizes: Size[] = ['small', 'medium', 'large'];
 export interface StyleInfo {
   name: string;
   multiplier: number;
+  frameMm: number;
+  defaultRail: number;
+  baseType: 'legs' | 'base';
+  baseHeightMm: number;
   description: string;
   feature: string;
 }
 export const styles = stylesRaw.styles as Record<Style, StyleInfo>;
 export const styleIds = Object.keys(styles) as Style[];
+export const railSizes = stylesRaw.railSizes as number[];
 
 export interface HandleInfo {
   name: string;
@@ -70,13 +74,17 @@ interface RawColour extends Colour {
   colourAdjustment: number;
 }
 export const colours = coloursRaw.colours as RawColour[];
+export const oakColour = colours.find((c) => c.isOak) as RawColour | undefined;
+export const paintColours = colours.filter((c) => !c.isOak);
 
 export const rates = ratesRaw as {
   currency: string;
   vatRate: number;
   basePrice: Record<LayoutId, Record<Size, number>>;
   islandPrice: Record<Size, number>;
-  oakMultiplier: Record<OakTreatment, number>;
+  worktop: { ratePerM2: number; depthM: number };
+  handlesAllowance: Record<Size, number>;
+  installRate: { fraction: number };
 };
 
 /** Convenience: look up the price-adjustment for a colour by name. */

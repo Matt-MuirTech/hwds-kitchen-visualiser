@@ -7,15 +7,24 @@ import { buildKitchen } from '../src/model/presets';
 import { KitchenDrawing } from '../src/svg/KitchenDrawing';
 import type { Finish } from '../src/model/types';
 
-const sage: Finish = { colour: { name: 'Sage Green', hex: '#9CA784' }, handle: 'PULL', railSize: 60 };
-const oak: Finish = { colour: { name: 'Oak', hex: '#B07F43', isOak: true }, handle: 'CUP', railSize: 60 };
-const navy: Finish = { colour: { name: 'Navy Blue', hex: '#2E3B4E' }, handle: 'PULL', railSize: 12 };
-const white: Finish = { colour: { name: 'Chalk White', hex: '#F2EFE9' }, handle: 'KNOB', railSize: 20 };
+const M = { applianceColour: 'silver', tapColour: 'silver' } as const;
+const sage: Finish = { colour: { name: 'Sage', hex: '#c5ccb9' }, handle: 'PULL', railSize: 60, ...M };
+const oak: Finish = { colour: { name: 'Oak', hex: '#b79b6e', isOak: true }, handle: 'CUP', railSize: 60, ...M };
+const navy: Finish = { colour: { name: 'Inkwell', hex: '#2c2e39' }, handle: 'PULL', railSize: 12, ...M };
+const white: Finish = { colour: { name: 'White', hex: '#eeeeee' }, handle: 'KNOB', railSize: 20, ...M };
 
 // A classic-shaker kitchen with an oven housing swapped in, to preview specials.
 const ovenDemo = buildKitchen('lshape', 'large', 'classic-shaker', sage);
 const tall = ovenDemo.runs[0].slots.find((s) => s.type === 'tall');
 if (tall) { tall.applianceType = 'oven'; tall.unitKey = 'BUILT IN OVEN'; tall.label = 'Oven housing'; }
+
+// Feature demo: glass wall cupboards (plain + reeded), bracket shelf, black appliances.
+const featureDemo = buildKitchen('lshape', 'large', 'classic-shaker', { ...sage, applianceColour: 'black', tapColour: 'black' });
+const wallUnits = featureDemo.runs[0].slots.filter((s) => s.type === 'wall');
+if (wallUnits[0]) wallUnits[0].glass = 'reeded';
+if (wallUnits[1]) wallUnits[1].glass = 'plain';
+const shelf = featureDemo.runs[1].slots.find((s) => s.type === 'shelf' && s.shelfKind);
+if (shelf) shelf.shelfKind = 'bracket';
 
 const samples = [
   ['classic-shaker-lshape', buildKitchen('lshape', 'medium', 'classic-shaker', sage)],
@@ -23,6 +32,7 @@ const samples = [
   ['modern-single', buildKitchen('single', 'large', 'modern', navy)],
   ['modern-inset-lshape', buildKitchen('lshape', 'large', 'modern-inset', white)],
   ['oven-demo', ovenDemo],
+  ['feature-demo', featureDemo],
 ] as const;
 
 for (const [name, kitchen] of samples) {

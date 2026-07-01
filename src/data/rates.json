@@ -24,5 +24,12 @@
   "installRate": {
     "_comment": "Assembly/install as a fraction of cabinetry (placeholder).",
     "fraction": 0.12
+  },
+  "applianceAllowance": { "small": 9000, "medium": 14000, "large": 20000 },
+  "extras": {
+    "_comment": "Per-item extras (placeholder). glass = per glass front; shelf = per oak shelf; oakAccent = per unit with oak fronts.",
+    "glass": 900,
+    "shelf": 1400,
+    "oakAccent": 1800
   }
 }

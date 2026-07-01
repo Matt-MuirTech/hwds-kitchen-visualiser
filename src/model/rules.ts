@@ -12,7 +12,7 @@ export const isSink = (s: Slot) => s.applianceType === 'sink' || has(s, /SINK|BU
 export const isDishwasher = (s: Slot) => s.applianceType === 'dishwasher' || has(s, /DISHWASHER|\bDW\b/i);
 export const isFridge = (s: Slot) => s.applianceType === 'fridge' || has(s, /FRIDGE/i);
 export const isStove = (s: Slot) => s.applianceType === 'oven' || s.applianceType === 'hob' || has(s, /OVEN|STOVE|HOB/i);
-export const isBin = (s: Slot) => has(s, /\bBIN\b|PULL.?OUT/i);
+export const isBin = (s: Slot) => has(s, /\bBIN\b/i);
 
 // --- predicates -------------------------------------------------------------
 
@@ -24,10 +24,15 @@ export function dwAdjacentToSink(floor: Slot[]): boolean {
   return Math.abs(sink - dw) === 1;
 }
 
-/** Fridge must be at the end of a run (index 0 or last), never mid-run. */
+const isCorner = (s: Slot) => s?.type === 'corner';
+
+/** Fridge must be at a run end — index 0/last, or next to the corner at the join
+ *  (§9.2: "fridge always at the corner end"). Never sandwiched mid-run. */
 export function fridgeAtEnd(floor: Slot[]): boolean {
   const fridges = floor.map((s, i) => (isFridge(s) ? i : -1)).filter((i) => i >= 0);
-  return fridges.every((i) => i === 0 || i === floor.length - 1);
+  return fridges.every(
+    (i) => i === 0 || i === floor.length - 1 || isCorner(floor[i - 1]) || isCorner(floor[i + 1]),
+  );
 }
 
 /** The bin lives in a >=600mm unit (pivot/pull-out), never freestanding. */

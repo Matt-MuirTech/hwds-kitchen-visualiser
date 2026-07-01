@@ -1,22 +1,21 @@
-// Shared SVG <defs> — the oak wood-grain fills referenced by DoorFront when the
-// chosen oak treatment paints a front in timber. Included once per SVG.
+// Shared SVG <defs> — the oak wood-grain fill referenced by any front rendered
+// in oak (whole-unit Oak colour, or a per-unit oak accent). Uses a real oak
+// veneer texture (reference/... extracted), tiled with the grain VERTICAL.
+
+import oakTexture from '../assets/oak.png?inline';
 
 export function Defs() {
   return (
     <defs>
-      <linearGradient id="hwds-oak" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#caa06a" />
-        <stop offset="45%" stopColor="#b07f43" />
-        <stop offset="55%" stopColor="#a9763a" />
-        <stop offset="100%" stopColor="#c69a62" />
-      </linearGradient>
-      <linearGradient id="hwds-oak-accent" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stopColor="#c69a62" />
-        <stop offset="100%" stopColor="#a9763a" />
-      </linearGradient>
+      {/* Oak veneer, grain vertical. Tile is ~600×1000mm in drawing units; the
+          source image's grain already runs vertically, so no rotation. */}
+      <pattern id="hwds-oak" patternUnits="userSpaceOnUse" width={620} height={1040} patternContentUnits="userSpaceOnUse">
+        <image href={oakTexture} x={0} y={0} width={620} height={1040} preserveAspectRatio="xMidYMid slice" />
+        {/* subtle warm overlay so the oak reads richer at cabinet scale */}
+        <rect x={0} y={0} width={620} height={1040} fill="#b98f52" opacity={0.16} />
+      </pattern>
     </defs>
   );
 }
 
 export const OAK_FILL = 'url(#hwds-oak)';
-export const OAK_ACCENT_FILL = 'url(#hwds-oak-accent)';

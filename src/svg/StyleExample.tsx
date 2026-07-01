@@ -1,11 +1,11 @@
 // StyleExample — a single example unit drawn for one door style, with a callout
-// arrow pointing at the defining feature. Same DoorFront engine as the kitchen
+// arrow pointing at the defining feature. Uses the same unit parts as the kitchen
 // drawing, so the example is honest about what the client will get.
 
 import type { HandleType, Style } from '../model/types';
 import { styles } from '../model/catalogue';
 import { Defs } from './Defs';
-import { DoorFront } from './DoorFront';
+import { Doors, Frame, openingOf, type LeafStyle } from './units/parts';
 
 interface Props {
   style: Style;
@@ -36,6 +36,14 @@ export function StyleExample({ style, feature, colourHex = '#E9E5DC', handle }: 
       : { x: DX + DW * 0.16, y: DY + DH * 0.5 }; // the inset frame edge
 
   const labelX = DX + DW + 180;
+  const box = { x: DX, y: DY, w: DW, h: DH };
+  const s: LeafStyle = {
+    style,
+    colourHex,
+    frontIsOak: false,
+    handle: handle ?? DEFAULT_HANDLE[style],
+    railMm: styles[style].defaultRail,
+  };
 
   return (
     <svg viewBox={`0 0 1320 880`} width="100%" role="img" aria-label={`${style} door example`}>
@@ -46,7 +54,8 @@ export function StyleExample({ style, feature, colourHex = '#E9E5DC', handle }: 
         </marker>
       </defs>
 
-      <DoorFront x={DX} y={DY} width={DW} height={DH} style={style} colourHex={colourHex} handle={handle ?? DEFAULT_HANDLE[style]} railMm={styles[style].defaultRail} />
+      <Frame box={box} s={s} />
+      <Doors opening={openingOf(box, style)} s={s} nDoors={1} />
 
       {/* callout */}
       <line x1={labelX - 20} y1={target.y} x2={target.x + 30} y2={target.y} stroke="#b08545" strokeWidth={5} markerEnd={`url(#arrow-${style})`} />

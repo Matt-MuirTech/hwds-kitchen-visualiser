@@ -10,28 +10,23 @@ import stylesRaw from '../data/styles.json';
 import coloursRaw from '../data/colours.json';
 import handlesRaw from '../data/handles.json';
 import type {
-  ApplianceType,
   Colour,
   HandleType,
   LayoutId,
   Size,
-  SlotType,
   Style,
   Wall,
 } from './types';
 
-interface RawSlot {
-  type: SlotType;
-  widthMm: number;
-  applianceType?: ApplianceType;
-}
-interface RawRun {
+/** A wall plan the auto-designer consumes (see src/data/layouts.json). */
+export interface WallPlan {
   wall: Wall;
+  role: 'main' | 'return';
+  externalWall: boolean;
   lengthMm: number;
-  slots: RawSlot[];
 }
 interface RawSizePreset {
-  runs: RawRun[];
+  runs: WallPlan[];
 }
 interface RawLayout {
   name: string;
@@ -39,8 +34,6 @@ interface RawLayout {
   sizes: Record<Size, RawSizePreset>;
 }
 
-export const minCabinetWidthMm: number = layoutsRaw.minCabinetWidthMm;
-export const cornerLegMm: number = layoutsRaw.cornerLegMm;
 export const layouts = layoutsRaw.layouts as Record<string, RawLayout>;
 
 /** Layout ids actually present in the catalogue (Phase 1: single + lshape). */
@@ -85,6 +78,8 @@ export const rates = ratesRaw as {
   worktop: { ratePerM2: number; depthM: number };
   handlesAllowance: Record<Size, number>;
   installRate: { fraction: number };
+  applianceAllowance: Record<Size, number>;
+  extras: { glass: number; shelf: number; oakAccent: number };
 };
 
 /** Convenience: look up the price-adjustment for a colour by name. */

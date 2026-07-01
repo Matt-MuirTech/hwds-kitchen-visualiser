@@ -368,4 +368,133 @@ Specific constraints and defaults the visualiser code should encode:
 | Revision tracking | Every real drawing has a REV number (REV1, REV2... up to REV6 seen). The visualiser should increment REV on save. |
 | Title block fields | Standard HWDS fields: CLIENT, ADDRESS, CONTACT NO., DESIGNER, REV, STYLE, COLOUR, COUNTER TOPS, UPSTANDS, HANDLES, HINGES, RUNNERS, SINKS, OAK LISTCHECK, HARDWARE & ACCESSORIES, OTHER. |
 
+---
+
+## 9. Unit Adjacency & Run Sequencing
+
+This section answers: "what units go next to each other?" It covers the typical order of units along each wall type, based on patterns from real HWDS drawings.
+
+---
+
+### 9.1 Main Wall Run (Back Wall — Sink + Stove)
+
+This is the longest wall in most kitchens. Reading left to right, the most common sequence is:
+
+```
+[END PANEL] → GROCERY CUPBOARD (tall) → PREP DRAWERS → STOVE/OVEN → SPICE PULL-OUT → PREP DRAWERS → SINK → DW → BIN → [END PANEL or RETURN WALL]
+```
+
+**Rules:**
+- Grocery/pantry cupboard is almost always at one end of the run, not in the middle
+- The spice pull-out (150–300 mm wide) always sits directly adjacent to the stove — one side only, usually the side away from the sink
+- Sink is always a minimum of 2 units away from the stove (prep drawers in between)
+- DW is always immediately left or right of the sink — never more than one unit away
+- Bin unit is immediately adjacent to the DW (on the far side from the sink)
+- Wall units run above the entire base run except above the fridge/tall units
+
+**Alternate sequence (stove on the right):**
+```
+[END PANEL] → BIN → DW → SINK → PREP DRAWERS → SPICE PULL-OUT → STOVE/OVEN → PREP DRAWERS → GROCERY CUPBOARD (tall) → [END PANEL]
+```
+
+---
+
+### 9.2 Return Wall (Side Wall — Fridge + T&C)
+
+Shorter wall, typically 1800–2700 mm. Reading from the corner outward:
+
+```
+[CORNER] → TALL FRIDGE UNIT → PANTRY/GROCERY CUPBOARD → TEA & COFFEE BASE UNITS → DRAWER UNIT(S) → [END PANEL]
+```
+
+Or with microwave tower:
+
+```
+[CORNER] → TALL FRIDGE UNIT → MW/OVEN TOWER UNIT → TEA & COFFEE BASE UNITS → DRAWER UNIT(S) → [END PANEL]
+```
+
+**Rules:**
+- Fridge is always at the corner end, never mid-wall
+- No wall units above the fridge or any tall unit
+- Wall units run above the tea & coffee base units only
+- Oak floating shelves often replace wall units on this wall (especially above T&C station)
+
+---
+
+### 9.3 Island Unit Sequence
+
+Islands are always shown as two or three separate elevation views. Each face has its own unit layout.
+
+**Kitchen-facing side (most common):**
+```
+[END PANEL/LEG] → DRAWER UNIT → DRAWER UNIT → BIN UNIT → DRAWER UNIT → [END PANEL/LEG]
+```
+
+**Seating-facing side:**
+```
+[END PANEL/LEG] → OPEN SHELF or CUPBOARD DOOR(S) → CUPBOARD DOOR(S) → [END PANEL/LEG]
+```
+
+**Rules:**
+- Bin is always on the kitchen-facing side, never the seating side
+- Seating side overhang: 300 mm minimum. No units under the overhang — clear knee space.
+- End panels or oak island legs at both ends of every island
+- If island has a prep sink: sink is centred or near one end; drawers fill the rest
+- Island counter top can differ from the main run (oak or alternative stone is common)
+
+---
+
+### 9.4 Scullery Run Sequence
+
+Scullery is typically one or two short walls (1800–2500 mm each). Most common layout:
+
+**Sink wall:**
+```
+[END PANEL] → BIN UNIT → DW → SINK (double inset/undermount) → PREP DRAWERS → [END or CORNER]
+```
+
+**Laundry wall (if separate):**
+```
+[END PANEL] → WM → TD → LAUNDRY SHELF or WALL UNIT ABOVE → BROOM CUPBOARD (tall) → [END PANEL]
+```
+
+**Rules:**
+- WM and TD are always side-by-side (not stacked) in HWDS drawings
+- Broom cupboard is always at the end of the laundry run, never mid-wall
+- Scullery has its own bin — always adjacent to the DW, same as main kitchen rule
+- No island in scullery
+
+---
+
+### 9.5 Forbidden Adjacencies (never seen in real drawings)
+
+| Unit | Cannot Be Next To |
+|---|---|
+| Fridge / tall fridge unit | Stove or oven |
+| Fridge / tall fridge unit | Mid-wall position (must be at run end) |
+| DW | More than one unit away from sink |
+| Stove/oven | Corner position (always has clearance unit on at least one side) |
+| Bin | Seating-facing side of island |
+| Wall unit | Above any tall unit or fridge |
+| WM or TD | In the main kitchen run (scullery only) |
+
+---
+
+### 9.6 Quick Reference: What Always Goes Next To What
+
+| Unit | Left Neighbour | Right Neighbour |
+|---|---|---|
+| Sink | Prep drawers or DW | DW or prep drawers |
+| DW | Sink (directly) | Bin unit |
+| Bin | DW | Prep drawers or end panel |
+| Stove/oven | Spice pull-out (one side) | Prep drawers (other side) |
+| Spice pull-out | Stove | Prep drawers or end panel |
+| Fridge (tall) | Corner panel or wall | Pantry or grocery cupboard |
+| Grocery cupboard (tall) | End panel or fridge | Base unit / prep drawers |
+| WM | End panel or wall | TD |
+| TD | WM | Broom cupboard or end panel |
+| Broom cupboard | TD or end of run | End panel only |
+
+---
+
 Source: Analysis of 15+ real HWDS kitchen drawing PDFs from Google Drive (2022–2026). All dimensions and patterns derived from actual project files — not industry standards or theoretical guidelines. No files were modified. Prepared June 2026.

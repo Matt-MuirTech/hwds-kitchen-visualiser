@@ -14,7 +14,7 @@ import {
   styles,
 } from '../model/catalogue';
 import { buildKitchen, defaultFinish } from '../model/presets';
-import type { HandleType, LayoutId, RailSize, Size, Style } from '../model/types';
+import type { HandleType, LayoutId, MetalFinish, RailSize, Size, Style } from '../model/types';
 import { KitchenDrawing } from '../svg/KitchenDrawing';
 import { StyleExample } from '../svg/StyleExample';
 import type { Selection } from './selection';
@@ -136,11 +136,39 @@ export function FinishStep({ sel, set }: StepProps) {
             </button>
           ))}
         </div>
-        <small>The width of the door's frame rail, applied across the kitchen. Choose Oak above for a full solid-oak kitchen.</small>
+        <small>The width of the door's frame rail, applied across the kitchen. Glass cupboards always use at least 40mm.</small>
+      </div>
+
+      <div className="field-block">
+        <h3>Appliances</h3>
+        <div className="pills">
+          {METALS.map((m) => (
+            <button key={m.value} className={`pill ${finish.applianceColour === m.value ? 'selected' : ''}`} onClick={() => update({ applianceColour: m.value })}>
+              <span className="metal-dot" style={{ background: m.hex }} /> {m.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="field-block">
+        <h3>Taps &amp; accessories</h3>
+        <div className="pills">
+          {METALS.map((m) => (
+            <button key={m.value} className={`pill ${finish.tapColour === m.value ? 'selected' : ''}`} onClick={() => update({ tapColour: m.value })}>
+              <span className="metal-dot" style={{ background: m.hex }} /> {m.label}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
+
+const METALS: { value: MetalFinish; label: string; hex: string }[] = [
+  { value: 'black', label: 'Black', hex: '#2a2a2c' },
+  { value: 'silver', label: 'Silver', hex: '#c6ccd1' },
+  { value: 'grey', label: 'Light grey', hex: '#9aa0a6' },
+];
 
 export interface StepProps {
   sel: Selection;

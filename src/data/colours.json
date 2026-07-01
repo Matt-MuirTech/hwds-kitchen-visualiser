@@ -1,14 +1,27 @@
 {
-  "_comment": "PLACEHOLDER starter set from the Holly Wood paint range — Matt to replace names/hex with the real range. 'Oak' is special: isOak=true means the WHOLE unit is solid oak (carcass + doors + drawers), not a paint. colourAdjustment is a price multiplier (oak carries a real uplift; paints likely 1.0).",
+  "_comment": "The real Holly Wood paint palette (name + hex). OAK is not a paint — isOak=true means the whole unit is solid oak, rendered with the oak texture (grain vertical); its hex is only a fallback. colourAdjustment is a price multiplier (oak carries a real uplift; paints 1.0 for now).",
   "colours": [
-    { "name": "Chalk White", "hex": "#F2EFE9", "colourAdjustment": 1.0 },
-    { "name": "Stone Grey", "hex": "#C7C2B8", "colourAdjustment": 1.0 },
-    { "name": "Sage Green", "hex": "#9CA784", "colourAdjustment": 1.0 },
-    { "name": "Sea Mist", "hex": "#A9BFC0", "colourAdjustment": 1.0 },
-    { "name": "Navy Blue", "hex": "#2E3B4E", "colourAdjustment": 1.0 },
-    { "name": "Charcoal", "hex": "#3A3A3A", "colourAdjustment": 1.0 },
-    { "name": "Clay", "hex": "#B98E73", "colourAdjustment": 1.0 },
-    { "name": "Graphite Black", "hex": "#1F1F1F", "colourAdjustment": 1.0 },
-    { "name": "Oak", "hex": "#B07F43", "isOak": true, "colourAdjustment": 1.6 }
+    { "name": "White", "hex": "#eeeeee", "colourAdjustment": 1.0 },
+    { "name": "Oat Milk", "hex": "#e6e5e1", "colourAdjustment": 1.0 },
+    { "name": "Amarula", "hex": "#ede9d7", "colourAdjustment": 1.0 },
+    { "name": "Buckingham", "hex": "#dfdfd6", "colourAdjustment": 1.0 },
+    { "name": "Bridesmaid", "hex": "#dac3c1", "colourAdjustment": 1.0 },
+    { "name": "Serengeti Sand", "hex": "#d4c6ad", "colourAdjustment": 1.0 },
+    { "name": "Honey", "hex": "#e0b978", "colourAdjustment": 1.0 },
+    { "name": "Cinnamon", "hex": "#d6b08c", "colourAdjustment": 1.0 },
+    { "name": "Sage", "hex": "#c5ccb9", "colourAdjustment": 1.0 },
+    { "name": "Moody Sea", "hex": "#a8b0ac", "colourAdjustment": 1.0 },
+    { "name": "Garden Walks", "hex": "#809c95", "colourAdjustment": 1.0 },
+    { "name": "Dalebrook", "hex": "#8e9e82", "colourAdjustment": 1.0 },
+    { "name": "Smoketrail", "hex": "#8a857f", "colourAdjustment": 1.0 },
+    { "name": "Stormfront", "hex": "#737161", "colourAdjustment": 1.0 },
+    { "name": "Hedgegrow", "hex": "#5c664a", "colourAdjustment": 1.0 },
+    { "name": "Pinotage", "hex": "#ac716d", "colourAdjustment": 1.0 },
+    { "name": "London Fog", "hex": "#424242", "colourAdjustment": 1.0 },
+    { "name": "Charred Earth", "hex": "#323c35", "colourAdjustment": 1.0 },
+    { "name": "Inkwell", "hex": "#2c2e39", "colourAdjustment": 1.0 },
+    { "name": "Elephant Skin", "hex": "#2d3027", "colourAdjustment": 1.0 },
+    { "name": "Deep Lead", "hex": "#1a1a1a", "colourAdjustment": 1.0 },
+    { "name": "Oak", "hex": "#b79b6e", "isOak": true, "colourAdjustment": 1.6 }
   ]
 }

@@ -34,9 +34,16 @@ export const DIM = {
   islandOverhangMm: 300, // 250–350 seating-side knee clearance
   // seating side counter stays at counterSurface (not bar height)
 
+  // Shelves (floating / bracket) — top of shelf sits this far above the counter
+  shelfAboveCounterMm: 500,
+  shelfThicknessMm: 40,
+
   // Drawing frame
   ceilingMm: 2400, // top of the drawing area (just above tall/wall units)
 } as const;
+
+/** Minimum shaker rail when a glass front is chosen (business rule). */
+export const GLASS_MIN_RAIL_MM = 40;
 
 // Standard HWDS cabinet widths (from real drawings). 600 is most common — the
 // packer biases toward it. Anything below `minCabinetWidthMm` becomes a filler.

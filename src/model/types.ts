@@ -11,9 +11,15 @@ export type SlotType =
   | 'tall' // full-height unit (larder/oven housing/grocery)
   | 'corner' // corner unit — consumes ~900mm per leg
   | 'filler' // leftover panel below minimum cabinet width
+  | 'endpanel' // decorative end/return panel at a run terminus
+  | 'shelf' // open shelf accessory (floating / bracket), 500mm above counter
+  | 'spacer' // invisible wall-row spacer (keeps wall units aligned over the base run)
   | 'appliance'; // an appliance opening (oven/hob/fridge/dishwasher/sink)
 
-export type ApplianceType = 'oven' | 'hob' | 'fridge' | 'dishwasher' | 'sink';
+export type ApplianceType = 'oven' | 'hob' | 'fridge' | 'dishwasher' | 'sink' | 'wm' | 'td' | 'microwave';
+
+/** Metal finish for appliances and tapware. */
+export type MetalFinish = 'black' | 'silver' | 'grey';
 
 export interface Slot {
   id: string;
@@ -29,6 +35,10 @@ export interface Slot {
   /** Per-unit oak ACCENT: this unit's door/drawer fronts are oak on an
    *  otherwise-painted kitchen. (Whole-unit oak is the 'Oak' colour instead.) */
   oakFronts?: boolean;
+  /** Wall cupboards only: glass front. Selecting glass forces rail >= 40mm. */
+  glass?: 'plain' | 'reeded';
+  /** Shelf slots only: mounting style. */
+  shelfKind?: 'floating' | 'bracket';
 }
 
 /** A window or door on a wall. Carried now so layout-reflow drops in later. */
@@ -50,6 +60,8 @@ export interface Run {
   lengthMm: number;
   slots: Slot[];
   obstacles: Obstacle[];
+  /** Named elevation zone set by the auto-designer (Sink & DW, Stove / Oven…). */
+  zone?: string;
 }
 
 /** Door style. Also a price tier / range (see styles.json + pricing-config). */
@@ -74,6 +86,10 @@ export interface Finish {
   colour: Colour;
   handle: HandleType;
   railSize: RailSize;
+  /** Metal finish of the appliances (oven/fridge/DW…). */
+  applianceColour: MetalFinish;
+  /** Metal finish of tapware and accessories. */
+  tapColour: MetalFinish;
 }
 
 export type LayoutId = 'single' | 'galley' | 'lshape' | 'ushape' | 'island';

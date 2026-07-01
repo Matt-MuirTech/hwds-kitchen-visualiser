@@ -75,6 +75,16 @@ export function priceKitchen(kitchen: Kitchen): PriceBreakdown {
   lines.push({ label: 'Handles', amount: round(rates.handlesAllowance[size]) });
   lines.push({ label: 'Assembly & install', amount: round(cabinetry * rates.installRate.fraction) });
 
+  // Appliance allowance + accessory extras that track the drawn kitchen.
+  lines.push({ label: 'Appliance allowance', amount: round(rates.applianceAllowance[size]) });
+  const all = runs.flatMap((r) => r.slots);
+  const glassN = all.filter((s) => s.glass).length;
+  const shelfN = all.filter((s) => s.type === 'shelf' && s.shelfKind).length;
+  const oakAccentN = all.filter((s) => s.oakFronts).length;
+  if (glassN) lines.push({ label: `Glass fronts (${glassN})`, amount: round(glassN * rates.extras.glass) });
+  if (shelfN) lines.push({ label: `Oak shelves (${shelfN})`, amount: round(shelfN * rates.extras.shelf) });
+  if (oakAccentN) lines.push({ label: `Oak accents (${oakAccentN})`, amount: round(oakAccentN * rates.extras.oakAccent) });
+
   if (island) {
     lines.push({ label: `Island (${island.size})`, amount: round(rates.islandPrice[island.size]) });
   }

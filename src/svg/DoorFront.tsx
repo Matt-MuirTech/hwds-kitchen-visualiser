@@ -26,17 +26,23 @@ interface DoorFrontProps {
   unitKey?: string;
   /** Force a specific number of drawer fronts (e.g. sink base = 1). */
   forceDrawers?: number;
+  /** Framed-legs styles (Classic Shaker): side stiles extend this far below the
+   *  carcass as furniture legs, open between them. 0 = no legs (kickplate). */
+  legDropMm?: number;
 }
 
 const METAL = '#7c7f86';
 const METAL_DARK = '#4f5258';
 const OAK_BORDER = '#7a5326';
 
-export function DoorFront({ x, y, width: w, height: h, style, colourHex, handle, railMm, frontIsOak = false, unitKey, forceDrawers }: DoorFrontProps) {
+export function DoorFront({ x, y, width: w, height: h, style, colourHex, handle, railMm, frontIsOak = false, unitKey, forceDrawers, legDropMm = 0 }: DoorFrontProps) {
   const g = STYLE_GEOM[style];
   const doorFill = frontIsOak ? OAK_FILL : colourHex;
   const border = frontIsOak ? OAK_BORDER : darken(colourHex, 0.22);
   const carcassShadow = darken(colourHex, 0.5);
+  // Furniture legs (Classic Shaker): the two side stiles continue below the
+  // carcass as legs, open between them.
+  const legW = Math.max(g.frameMm, 34);
 
   // Opening = the area the doors/drawers sit in (inside the face frame).
   const fm = g.framed ? g.frameMm : 0;
@@ -63,6 +69,14 @@ export function DoorFront({ x, y, width: w, height: h, style, colourHex, handle,
       {drawers > 0
         ? renderDrawers(ctx, ox, oy, ow, oh, drawers)
         : renderDoors(ctx, ox, oy, ow, oh)}
+
+      {/* Furniture legs — the side stiles continue below the carcass. */}
+      {legDropMm > 0 && g.framed && (
+        <>
+          <rect x={x} y={y + h} width={legW} height={legDropMm} fill={doorFill} stroke={border} strokeWidth={3} />
+          <rect x={x + w - legW} y={y + h} width={legW} height={legDropMm} fill={doorFill} stroke={border} strokeWidth={3} />
+        </>
+      )}
     </g>
   );
 }

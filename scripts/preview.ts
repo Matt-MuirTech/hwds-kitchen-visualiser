@@ -12,11 +12,17 @@ const oak: Finish = { colour: { name: 'Oak', hex: '#B07F43', isOak: true }, hand
 const navy: Finish = { colour: { name: 'Navy Blue', hex: '#2E3B4E' }, handle: 'PULL', railSize: 12 };
 const white: Finish = { colour: { name: 'Chalk White', hex: '#F2EFE9' }, handle: 'KNOB', railSize: 20 };
 
+// A classic-shaker kitchen with an oven housing swapped in, to preview specials.
+const ovenDemo = buildKitchen('lshape', 'large', 'classic-shaker', sage);
+const tall = ovenDemo.runs[0].slots.find((s) => s.type === 'tall');
+if (tall) { tall.applianceType = 'oven'; tall.unitKey = 'BUILT IN OVEN'; tall.label = 'Oven housing'; }
+
 const samples = [
   ['classic-shaker-lshape', buildKitchen('lshape', 'medium', 'classic-shaker', sage)],
   ['oak-lshape', buildKitchen('lshape', 'medium', 'classic-shaker', oak)],
   ['modern-single', buildKitchen('single', 'large', 'modern', navy)],
   ['modern-inset-lshape', buildKitchen('lshape', 'large', 'modern-inset', white)],
+  ['oven-demo', ovenDemo],
 ] as const;
 
 for (const [name, kitchen] of samples) {

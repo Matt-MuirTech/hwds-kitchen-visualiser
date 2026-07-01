@@ -8,6 +8,7 @@
 import { floorSlots, wallSlots } from '../model/presets';
 import { styles } from '../model/catalogue';
 import { DIM, usesBunFeet } from '../model/dimensions';
+import { STYLE_GEOM } from '../model/styleGeometry';
 import { inferZone, needsStoveUpstand } from '../model/rules';
 import type { Finish, Kitchen, Run, Slot, Style } from '../model/types';
 import { Defs } from './Defs';
@@ -125,9 +126,7 @@ function isOak(finish: Finish, slot: Slot): boolean {
 
 function Base({ run, style, colourHex }: { run: Run; style: Style; colourHex: string }) {
   const baseType = styles[style].baseType;
-
   if (usesBunFeet(style)) {
-    // Turned bun feet (Shaker + French Cornice).
     const xs = [80, run.lengthMm / 2, run.lengthMm - 80];
     return (
       <g>
@@ -137,19 +136,9 @@ function Base({ run, style, colourHex }: { run: Run; style: Style; colourHex: st
       </g>
     );
   }
-  if (baseType === 'legs') {
-    // Visible legs, open underneath (Classic Shaker).
-    const legW = 50;
-    const xs = [30, run.lengthMm / 2 - legW / 2, run.lengthMm - 30 - legW];
-    return (
-      <g>
-        {xs.map((lx, i) => (
-          <rect key={i} x={lx} y={KICK_TOP} width={legW} height={DIM.kickplateMm} fill={darken(colourHex, 0.35)} />
-        ))}
-      </g>
-    );
-  }
-  // Solid kickplate, set back.
+  // Classic Shaker units carry their OWN legs (drawn per unit in DoorFront), so
+  // the run needs no base band. Modern styles sit on a solid kickplate.
+  if (baseType === 'legs') return null;
   return <rect x={20} y={KICK_TOP} width={run.lengthMm - 40} height={DIM.kickplateMm} fill={darken(colourHex, 0.45)} opacity={0.65} />;
 }
 
@@ -174,10 +163,15 @@ function layout(slots: Slot[]): { slot: Slot; x: number }[] {
   });
 }
 
+function legDropFor(style: Style): number {
+  return styles[style].baseType === 'legs' ? DIM.kickplateMm : 0;
+}
+
 function FloorSlot({ runId, slot, x, style, finish, selectedSlotId, onSelectSlot }: { runId: string; slot: Slot; x: number; style: Style; finish: Finish } & SelectionHandlers) {
   const colourHex = finish.colour.hex;
   const w = slot.widthMm;
   const oak = isOak(finish, slot);
+  const legDrop = legDropFor(style);
 
   const top = slot.type === 'tall' || slot.type === 'corner' ? TALL_TOP : BASE_TOP;
   const height = KICK_TOP - top;
@@ -190,42 +184,110 @@ function FloorSlot({ runId, slot, x, style, finish, selectedSlotId, onSelectSlot
         <text x={x + w / 2} y={(BASE_TOP + KICK_TOP) / 2} textAnchor="middle" fontSize={48} fill={readableOn(colourHex)}>filler</text>
       </g>
     );
+  } else if (slot.applianceType === 'oven') {
+    inner = <OvenUnit x={x} top={top} w={w} height={height} style={style} finish={finish} legDrop={legDrop} />;
   } else if (slot.type === 'appliance') {
-    inner = <Appliance slot={slot} x={x} style={style} finish={finish} oak={oak} />;
+    inner = <Appliance slot={slot} x={x} style={style} finish={finish} oak={oak} legDrop={legDrop} />;
   } else {
-    inner = <DoorFront x={x} y={top} width={w} height={height} style={style} colourHex={colourHex} handle={finish.handle} railMm={finish.railSize} frontIsOak={oak} unitKey={slot.unitKey} />;
+    inner = <DoorFront x={x} y={top} width={w} height={height} style={style} colourHex={colourHex} handle={finish.handle} railMm={finish.railSize} frontIsOak={oak} unitKey={slot.unitKey} legDropMm={legDrop} />;
   }
 
   return (
     <SlotGroup runId={runId} slot={slot} selectedSlotId={selectedSlotId} onSelectSlot={onSelectSlot} bx={x} by={top} bw={w} bh={height}>
       {inner}
       {slot.type === 'corner' && <line x1={x} y1={BASE_TOP} x2={x + 140} y2={BASE_TOP + 140} stroke={darken(colourHex, 0.3)} strokeWidth={3} opacity={0.5} />}
-      {/* BIN label */}
       {/BIN/i.test(slot.unitKey ?? '') && <text x={x + w / 2} y={KICK_TOP - 60} textAnchor="middle" fontSize={56} fill={readableOn(colourHex)}>BIN</text>}
     </SlotGroup>
   );
 }
 
-function Appliance({ slot, x, style, finish, oak }: { slot: Slot; x: number; style: Style; finish: Finish; oak: boolean }) {
+function Appliance({ slot, x, style, finish, oak, legDrop }: { slot: Slot; x: number; style: Style; finish: Finish; oak: boolean; legDrop: number }) {
   const colourHex = finish.colour.hex;
   const w = slot.widthMm;
   const cabH = KICK_TOP - BASE_TOP;
 
   if (slot.applianceType === 'sink') {
+    // Butler sink: apron-front ceramic sink on top, doors below, legs (framed).
+    const inset = legDrop > 0 ? 46 : 22;
+    const apronTop = Y_SURFACE - 40; // rises just above the counter line
+    const apronBot = BASE_TOP + cabH * 0.48;
+    const ax = x + inset, aw = w - inset * 2, rx = 34;
     return (
       <g>
-        <DoorFront x={x} y={BASE_TOP} width={w} height={cabH} style={style} colourHex={colourHex} handle={finish.handle} railMm={finish.railSize} frontIsOak={oak} forceDrawers={1} />
-        <rect x={x + w * 0.18} y={Y_SURFACE - 6} width={w * 0.64} height={70} rx={16} fill="#cfd2d4" stroke="#9aa0a4" strokeWidth={3} />
-        <path d={`M ${x + w * 0.5} ${Y_SURFACE - 6} q 0 -90 70 -90`} fill="none" stroke="#8a9094" strokeWidth={10} strokeLinecap="round" />
+        <DoorFront x={x} y={BASE_TOP} width={w} height={cabH} style={style} colourHex={colourHex} handle={finish.handle} railMm={finish.railSize} frontIsOak={oak} legDropMm={legDrop} />
+        {/* tap behind the apron */}
+        <path d={`M ${x + w / 2} ${apronTop} q 0 -120 90 -120`} fill="none" stroke="#8a9094" strokeWidth={12} strokeLinecap="round" />
+        {/* apron sink: rounded top corners */}
+        <path d={`M ${ax} ${apronBot} L ${ax} ${apronTop + rx} Q ${ax} ${apronTop} ${ax + rx} ${apronTop} L ${ax + aw - rx} ${apronTop} Q ${ax + aw} ${apronTop} ${ax + aw} ${apronTop + rx} L ${ax + aw} ${apronBot} Z`} fill="#f4f2ee" stroke="#c3bdb1" strokeWidth={3} />
+        <line x1={ax + 12} y1={apronTop + 34} x2={ax + aw - 12} y2={apronTop + 34} stroke="#d8d3c8" strokeWidth={3} />
       </g>
     );
   }
 
   return (
     <g>
-      <DoorFront x={x} y={BASE_TOP} width={w} height={cabH} style={style} colourHex={colourHex} handle={finish.handle} railMm={finish.railSize} frontIsOak={oak} unitKey={slot.unitKey} />
+      <DoorFront x={x} y={BASE_TOP} width={w} height={cabH} style={style} colourHex={colourHex} handle={finish.handle} railMm={finish.railSize} frontIsOak={oak} unitKey={slot.unitKey} legDropMm={legDrop} />
       <rect x={x + 8} y={BASE_TOP + 8} width={w - 16} height={70} rx={8} fill={darken(colourHex, 0.35)} opacity={0.7} />
       <text x={x + w / 2} y={KICK_TOP - 60} textAnchor="middle" fontSize={64} fill={readableOn(colourHex)}>{applianceLabel(slot.applianceType)}</text>
+    </g>
+  );
+}
+
+/** Built-in oven housing: upper doors, oven cavity, lower drawers, on legs
+ *  (matches reference/unit-references inframe-00). */
+function OvenUnit({ x, top, w, height, style, finish, legDrop }: { x: number; top: number; w: number; height: number; style: Style; finish: Finish; legDrop: number }) {
+  const colourHex = finish.colour.hex;
+  const g = STYLE_GEOM[style];
+  const fm = g.framed ? g.frameMm : 0;
+  const border = darken(colourHex, 0.22);
+  const ox = x + fm, oy = top + fm, ow = w - fm * 2, oh = height - fm * 2;
+  const legW = Math.max(g.frameMm, 34);
+
+  const upperH = oh * 0.26;
+  const ovenH = oh * 0.32;
+  const lowerY = oy + upperH + ovenH;
+  const lowerH = oh - upperH - ovenH;
+  const knob = (cx: number, cy: number) => <circle cx={cx} cy={cy} r={14} fill="#7c7f86" stroke="#4f5258" strokeWidth={2} />;
+  const panel = (px: number, py: number, pw: number, ph: number) => (
+    <g>
+      <rect x={px} y={py} width={pw} height={ph} fill={colourHex} stroke={border} strokeWidth={3} />
+      {ph > 80 && <rect x={px + 14} y={py + 14} width={pw - 28} height={ph - 28} fill={darken(colourHex, 0.05)} stroke={darken(colourHex, 0.28)} strokeWidth={2} />}
+    </g>
+  );
+
+  return (
+    <g>
+      {/* carcass */}
+      {g.framed ? (
+        <>
+          <rect x={x} y={top} width={w} height={height} fill={colourHex} stroke={border} strokeWidth={4} />
+          <rect x={ox} y={oy} width={ow} height={oh} fill={darken(colourHex, 0.5)} />
+        </>
+      ) : (
+        <rect x={x} y={top} width={w} height={height} fill={darken(colourHex, 0.5)} stroke={border} strokeWidth={3} />
+      )}
+      {/* upper double doors */}
+      {panel(ox + 4, oy + 4, ow / 2 - 8, upperH - 8)}
+      {panel(ox + ow / 2 + 4, oy + 4, ow / 2 - 8, upperH - 8)}
+      {knob(ox + ow / 2 - 24, oy + upperH - 30)}
+      {knob(ox + ow / 2 + 24, oy + upperH - 30)}
+      {/* oven cavity (built-in oven + controls) */}
+      <rect x={ox + 8} y={oy + upperH + 6} width={ow - 16} height={ovenH - 12} fill="#26262a" stroke="#111" strokeWidth={3} />
+      <rect x={ox + 22} y={oy + upperH + 40} width={ow - 44} height={ovenH - 90} fill="#3a3b42" stroke="#111" strokeWidth={2} />
+      <rect x={ox + 40} y={oy + upperH + 18} width={ow - 80} height={14} rx={7} fill="#9aa0a6" />
+      {/* lower drawers */}
+      {panel(ox + 4, lowerY + 4, ow - 8, lowerH / 2 - 8)}
+      {panel(ox + 4, lowerY + lowerH / 2 + 4, ow - 8, lowerH / 2 - 8)}
+      {knob(ox + ow / 2, lowerY + lowerH / 4)}
+      {knob(ox + ow / 2, lowerY + (3 * lowerH) / 4)}
+      {/* legs */}
+      {legDrop > 0 && g.framed && (
+        <>
+          <rect x={x} y={top + height} width={legW} height={legDrop} fill={colourHex} stroke={border} strokeWidth={3} />
+          <rect x={x + w - legW} y={top + height} width={legW} height={legDrop} fill={colourHex} stroke={border} strokeWidth={3} />
+        </>
+      )}
+      <text x={x + w / 2} y={oy + upperH + ovenH / 2 + 4} textAnchor="middle" fontSize={54} fill="#cfd0d4">OVEN</text>
     </g>
   );
 }

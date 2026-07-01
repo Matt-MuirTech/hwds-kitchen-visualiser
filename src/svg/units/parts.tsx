@@ -122,9 +122,10 @@ function GlassPanel({ x, y, w, h, kind }: { x: number; y: number; w: number; h: 
 
 function handlePoint(style: Style, dx: number, dy: number, dw: number, dh: number, side: 'left' | 'right' | 'center', drawer: boolean): { cx: number; cy: number } {
   const g = STYLE_GEOM[style];
+  // Drawers: knob centred. Doors: near the top edge, on the inner (opening) side.
   if (drawer || side === 'center') return { cx: dx + dw / 2, cy: dy + Math.min(g.knobFromTopMm, dh / 2) };
   const cx = side === 'right' ? dx + dw - g.knobInsetMm : dx + g.knobInsetMm;
-  return { cx, cy: dy + g.knobFromTopMm };
+  return { cx, cy: dy + Math.min(g.knobFromTopMm, 80) };
 }
 
 function drawHandle(handle: HandleType, p: { cx: number; cy: number }, drawer: boolean) {

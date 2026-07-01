@@ -20,7 +20,7 @@ export const DIM = {
   wallUnitDepthMm: 320, // 300–350
 
   // Tall units
-  tallUnitHeightMm: 2300, // 2000–2300; fills full height, no wall unit above
+  tallUnitHeightMm: 2100, // fills full height; wall units line up with this top
 
   // Upstands (splashback)
   upstandStandardMm: 100, // along all base walls
@@ -39,8 +39,13 @@ export const DIM = {
   shelfThicknessMm: 40,
 
   // Drawing frame
-  ceilingMm: 2400, // top of the drawing area (just above tall/wall units)
+  ceilingMm: 2200, // top of the drawing area (just above the 2100 tall units)
 } as const;
+
+/** Minimum widths (mm): a wall cupboard is never narrower than a 400 single
+ *  door; the narrowest base unit is a 200mm chopping-board & tray unit. */
+export const MIN_WALL_WIDTH_MM = 400;
+export const MIN_BASE_WIDTH_MM = 200;
 
 /** Minimum shaker rail when a glass front is chosen (business rule). */
 export const GLASS_MIN_RAIL_MM = 40;

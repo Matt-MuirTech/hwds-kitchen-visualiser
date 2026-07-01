@@ -42,15 +42,40 @@ describe('auto-design', () => {
     expect(drawers.length).toBeGreaterThan(0);
   });
 
-  it('never puts a wall cupboard above a tall / fridge / oven / corner', () => {
-    const k = build('lshape', 'medium');
-    for (const run of k.runs) {
-      const floor = floorSlots(run);
-      const wall = wallSlots(run);
-      floor.forEach((s, i) => {
-        const blocks = s.type === 'tall' || s.type === 'corner' || s.applianceType === 'fridge' || s.applianceType === 'oven';
-        if (blocks) expect(wall[i].type).toBe('spacer');
-      });
+  it('never puts a wall cupboard above a tall / fridge / oven / corner (by position)', () => {
+    for (const size of sizes) {
+      const k = build('lshape', size);
+      for (const run of k.runs) {
+        // x-intervals of blocking floor slots
+        let fx = 0;
+        const blocked: [number, number][] = [];
+        for (const s of floorSlots(run)) {
+          const blocks = s.type === 'tall' || s.type === 'corner' || s.applianceType === 'fridge' || s.applianceType === 'oven';
+          if (blocks) blocked.push([fx, fx + s.widthMm]);
+          fx += s.widthMm;
+        }
+        // x-intervals of actual wall cupboards
+        let wx = 0;
+        for (const s of wallSlots(run)) {
+          if (s.type === 'wall') {
+            const a = wx, b = wx + s.widthMm;
+            for (const [c, d] of blocked) expect(b <= c || a >= d).toBe(true); // no overlap
+          }
+          wx += s.widthMm;
+        }
+      }
+    }
+  });
+
+  it('respects minimum widths: wall cupboards >=400mm, base units >=200mm', () => {
+    for (const layout of availableLayoutIds as ('single' | 'lshape')[]) {
+      for (const size of sizes) {
+        const k = build(layout, size);
+        for (const run of k.runs) {
+          for (const s of wallSlots(run)) if (s.type === 'wall') expect(s.widthMm).toBeGreaterThanOrEqual(400);
+          for (const s of floorSlots(run)) expect(s.widthMm).toBeGreaterThanOrEqual(200);
+        }
+      }
     }
   });
 

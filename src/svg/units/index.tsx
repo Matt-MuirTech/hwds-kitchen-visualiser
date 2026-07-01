@@ -62,6 +62,7 @@ function pick(slot: Slot, box: Box, ctx: UnitCtx, s: LeafStyle, key: string): Re
   if (slot.type === 'wall') return <WallDoor box={box} s={s} glass={slot.glass} />;
 
   // Named base/tall archetypes
+  if (key.includes('CHOPPING')) return <ChoppingTray box={box} s={s} />;
   if (key.includes('BIN') || key.includes('PULL OUT') || key.includes('SPICE')) return <NarrowPullOut box={box} s={s} bin={key.includes('BIN')} />;
   if (key === 'OPEN SHELF') return <OpenShelfUnit box={box} s={s} />;
   if (slot.type === 'tall') return <TallUnit box={box} s={s} />;
@@ -98,15 +99,12 @@ function DoorOverDrawer({ box, s }: { box: Box; s: LeafStyle }) {
 }
 
 function TallUnit({ box, s }: { box: Box; s: LeafStyle }) {
-  // Tall larder / grocery: a mid-rail splits it into an upper and lower door bank.
+  // Tall larder / grocery: continuous full-height doors (single or double).
   const o = openingOf(box, s.style);
-  const gap = STYLE_GEOM[s.style].framed ? STYLE_GEOM[s.style].frameMm : STYLE_GEOM[s.style].gapMm;
-  const upperH = o.h * 0.55;
   return (
     <g>
       <Frame box={box} s={s} />
-      <Doors opening={{ x: o.x, y: o.y, w: o.w, h: upperH }} s={s} nDoors={nDoorsFor(o.w)} />
-      <Doors opening={{ x: o.x, y: o.y + upperH + gap, w: o.w, h: o.h - upperH - gap }} s={s} nDoors={nDoorsFor(o.w)} />
+      <Doors opening={o} s={s} nDoors={nDoorsFor(o.w)} />
     </g>
   );
 }
@@ -146,6 +144,22 @@ function NarrowPullOut({ box, s, bin }: { box: Box; s: LeafStyle; bin: boolean }
   );
 }
 
+function ChoppingTray({ box, s }: { box: Box; s: LeafStyle }) {
+  // Narrow pull-out with stacked chopping boards / trays (horizontal slats).
+  const o = openingOf(box, s.style);
+  const n = Math.max(4, Math.round(o.h / 90));
+  return (
+    <g>
+      <Frame box={box} s={s} />
+      <rect x={o.x} y={o.y} width={o.w} height={o.h} fill={s.frontIsOak ? 'url(#hwds-oak)' : s.colourHex} stroke={darken(s.colourHex, 0.22)} strokeWidth={3} />
+      {Array.from({ length: n }, (_, i) => {
+        const y = o.y + (o.h * (i + 1)) / (n + 1);
+        return <line key={i} x1={o.x + 6} y1={y} x2={o.x + o.w - 6} y2={y} stroke={darken(s.colourHex, 0.28)} strokeWidth={3} />;
+      })}
+    </g>
+  );
+}
+
 function OpenShelfUnit({ box, s }: { box: Box; s: LeafStyle }) {
   const o = openingOf(box, s.style);
   const shelves = 2;
@@ -180,17 +194,20 @@ function WallDoor({ box, s, glass }: { box: Box; s: LeafStyle; glass?: 'plain' |
 
 function ButlerSink({ box, s, ctx }: { box: Box; s: LeafStyle; ctx: UnitCtx }) {
   const o = openingOf(box, s.style);
-  const apronTop = (ctx.counterY ?? box.y - 20) - 40;
-  const apronBot = box.y + box.h * 0.5;
+  // Apron front is a shallow ceramic band just below the counter (~230mm), with
+  // the cupboard doors filling the rest of the unit below it.
+  const apronTop = (ctx.counterY ?? box.y - 20) - 12;
+  const apronBot = box.y + 230;
+  const fm = STYLE_GEOM[s.style].framed ? STYLE_GEOM[s.style].frameMm : 0;
   const inset = STYLE_GEOM[s.style].framed ? 46 : 22;
-  const ax = box.x + inset, aw = box.w - inset * 2, rx = 34;
+  const ax = box.x + inset, aw = box.w - inset * 2, rx = 26;
   return (
     <g>
       <Frame box={box} s={s} />
-      <Doors opening={{ x: o.x, y: box.y + box.h * 0.5, w: o.w, h: box.y + box.h - (box.y + box.h * 0.5) - (STYLE_GEOM[s.style].framed ? STYLE_GEOM[s.style].frameMm : 0) }} s={s} nDoors={nDoorsFor(o.w)} />
+      <Doors opening={{ x: o.x, y: apronBot + 8, w: o.w, h: box.y + box.h - (apronBot + 8) - fm }} s={s} nDoors={nDoorsFor(o.w)} />
       <Tap x={box.x + box.w / 2} y={apronTop} metal={ctx.finish.tapColour} />
       <path d={`M ${ax} ${apronBot} L ${ax} ${apronTop + rx} Q ${ax} ${apronTop} ${ax + rx} ${apronTop} L ${ax + aw - rx} ${apronTop} Q ${ax + aw} ${apronTop} ${ax + aw} ${apronTop + rx} L ${ax + aw} ${apronBot} Z`} fill="#f4f2ee" stroke="#c3bdb1" strokeWidth={3} />
-      <line x1={ax + 12} y1={apronTop + 34} x2={ax + aw - 12} y2={apronTop + 34} stroke="#d8d3c8" strokeWidth={3} />
+      <line x1={ax + 12} y1={apronTop + 30} x2={ax + aw - 12} y2={apronTop + 30} stroke="#d8d3c8" strokeWidth={3} />
     </g>
   );
 }

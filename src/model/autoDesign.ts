@@ -4,9 +4,10 @@
 // generate aligned wall units, and label the zone. Pure & deterministic.
 
 import { layouts, type WallPlan } from './catalogue';
-import { packWidths, defaultConstraints } from './packer';
+import { packWidths, defaultConstraints, type PackConstraints } from './packer';
 import { seatDwNextToSink } from './rules';
 import { unitByKey } from './units';
+import { MIN_WALL_WIDTH_MM } from './dimensions';
 import type { Finish, Kitchen, LayoutId, Run, Size, Slot, Style } from './types';
 
 let seq = 0;
@@ -20,12 +21,23 @@ function anchor(key: string, widthMm?: number): Slot {
   return mk({ type: u.slotType, widthMm: widthMm ?? u.defaultWidthMm, unitKey: u.key, label: u.label, applianceType: u.applianceType });
 }
 
-/** Fill a length with prep-drawer banks (+ filler remainder). */
+const tray = (widthMm: number) => mk({ type: 'base', widthMm, unitKey: 'TRAY & CHOPPING BOARD', label: 'Chopping board & tray' });
+
+/** Handle a packing remainder: a >=200mm gap becomes a chopping-board & tray
+ *  unit (the smallest real base unit); anything smaller is absorbed. */
+function absorbRemainder(slots: Slot[], fillerMm: number): Slot[] {
+  if (fillerMm <= 0) return slots;
+  if (fillerMm >= 200) { slots.push(tray(fillerMm)); return slots; }
+  // Sub-200: widen the last unit if there is one; otherwise it's too small for
+  // any real unit, so leave it as a small gap (never overflow the run).
+  if (slots.length) slots[slots.length - 1] = { ...slots[slots.length - 1], widthMm: slots[slots.length - 1].widthMm + fillerMm };
+  return slots;
+}
+
+/** Fill a length with prep-drawer banks. */
 function drawerBank(lengthMm: number): Slot[] {
   const { widths, fillerMm } = packWidths(lengthMm, defaultConstraints);
-  const out = widths.map((w) => mk({ type: 'base', widthMm: w, unitKey: 'THREE EQUAL DRAW', label: '3 drawers' }));
-  if (fillerMm > 0) out.push(mk({ type: 'filler', widthMm: fillerMm, label: 'Filler panel' }));
-  return out;
+  return absorbRemainder(widths.map((w) => mk({ type: 'base', widthMm: w, unitKey: 'THREE EQUAL DRAW', label: '3 drawers' })), fillerMm);
 }
 
 /** Fill a length with base doors, the last unit a drawer bank (tea & coffee). */
@@ -36,11 +48,10 @@ function teaCoffeeFill(lengthMm: number): Slot[] {
       ? mk({ type: 'base', widthMm: w, unitKey: 'THREE EQUAL DRAW', label: '3 drawers' })
       : mk({ type: 'base', widthMm: w, unitKey: 'SINGLE DOOR', label: 'Single door' }),
   );
-  if (fillerMm > 0) out.push(mk({ type: 'filler', widthMm: fillerMm, label: 'Filler panel' }));
-  return out;
+  return absorbRemainder(out, fillerMm);
 }
 
-const W = { sink: 600, dw: 600, bin: 600, oven: 600, spice: 150, grocery: 900, fridge: 600, corner: 900, pantry: 600 };
+const W = { sink: 600, dw: 600, bin: 600, oven: 600, spice: 200, grocery: 900, fridge: 600, corner: 900, pantry: 600 };
 
 /** Main wall (§9.1): grocery → prep → stove → spice → prep → sink → DW → bin. */
 function buildMainFloor(lengthMm: number): Slot[] {
@@ -80,15 +91,35 @@ function blocksWall(s: Slot): boolean {
   return s.type === 'tall' || s.type === 'corner' || s.applianceType === 'fridge' || s.applianceType === 'oven';
 }
 
-/** Build a wall row aligned to the floor: cupboards above base spans, invisible
- *  spacers above tall/fridge/oven/corner and above `noWallFrom` (where a shelf
- *  replaces the cupboards, §9.2). */
+const wallConstraints: PackConstraints = {
+  cabinetWidths: [400, 450, 500, 600, 700, 800, 900, 1000, 1100, 1200],
+  minCabinetWidthMm: MIN_WALL_WIDTH_MM,
+  preferredWidthMm: 600,
+  cornerLegMm: 900,
+};
+
+/** Pack a base-run span into wall cupboards (min 400mm; never a tiny unit). */
+function wallCupboards(spanMm: number): Slot[] {
+  if (spanMm < MIN_WALL_WIDTH_MM) return [mk({ type: 'spacer', widthMm: spanMm })];
+  const { widths, fillerMm } = packWidths(spanMm, wallConstraints);
+  const ws = widths.length ? widths.slice() : [spanMm];
+  if (fillerMm > 0) ws[ws.length - 1] += fillerMm; // absorb any sub-400 remainder
+  return ws.map((w) => mk({ type: 'wall', widthMm: w, unitKey: w > 600 ? 'DOUBLE DOOR TOP' : 'SINGLE DOOR TOP', label: 'Wall cupboard' }));
+}
+
+/** Build a wall row aligned to the floor by x-position: cupboards over base
+ *  spans (packed, min 400), spacers over tall/fridge/oven/corner and over
+ *  `noWallFrom` (where a shelf replaces cupboards, §9.2). */
 function wallRowFor(floor: Slot[], noWallFrom = Infinity): Slot[] {
-  return floor.map((s, i) =>
-    blocksWall(s) || i >= noWallFrom
-      ? mk({ type: 'spacer', widthMm: s.widthMm })
-      : mk({ type: 'wall', widthMm: s.widthMm, unitKey: s.widthMm > 600 ? 'DOUBLE DOOR TOP' : 'SINGLE DOOR TOP', label: 'Wall cupboard' }),
-  );
+  const out: Slot[] = [];
+  let span = 0;
+  const flush = () => { if (span > 0) { out.push(...wallCupboards(span)); span = 0; } };
+  floor.forEach((s, i) => {
+    if (blocksWall(s) || i >= noWallFrom) { flush(); out.push(mk({ type: 'spacer', widthMm: s.widthMm })); }
+    else span += s.widthMm;
+  });
+  flush();
+  return out;
 }
 
 /** Index where the tea & coffee base run starts (after the last tall/fridge). */

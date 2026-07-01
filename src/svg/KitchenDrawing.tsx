@@ -13,14 +13,13 @@ import { darken } from './helpers';
 import { renderUnit, type Box } from './units';
 import { Hob } from './units/appliances';
 
-const H = DIM.ceilingMm; // 2400
-const Y_SURFACE = H - DIM.counterSurfaceMm; // top of stone (1510)
-const STONE_BOTTOM = Y_SURFACE + DIM.stoneTopMm; // 1530
-const KICK_TOP = H - DIM.kickplateMm; // 2300
-const BASE_TOP = STONE_BOTTOM; // 1530
-const WALL_BOTTOM = H - DIM.wallUnitBottomMm; // 950
-const WALL_TOP = WALL_BOTTOM - DIM.wallUnitHeightMm; // 210
+const H = DIM.ceilingMm; // 2200
+const Y_SURFACE = H - DIM.counterSurfaceMm; // top of stone (1310)
+const STONE_BOTTOM = Y_SURFACE + DIM.stoneTopMm; // 1330
+const KICK_TOP = H - DIM.kickplateMm; // 2100
+const BASE_TOP = STONE_BOTTOM; // 1330
 const TALL_TOP = H - DIM.tallUnitHeightMm; // 100
+const WALL_TOP = TALL_TOP; // wall cupboards line up with the top of the tall units
 const UPSTAND_STD_TOP = Y_SURFACE - DIM.upstandStandardMm;
 const UPSTAND_STOVE_TOP = Y_SURFACE - DIM.upstandStoveMm;
 const SHELF_TOP = Y_SURFACE - DIM.shelfAboveCounterMm; // top of shelf, 500 above counter

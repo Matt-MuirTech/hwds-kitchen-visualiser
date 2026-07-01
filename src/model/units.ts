@@ -39,7 +39,8 @@ export const UNIT_TYPES: UnitType[] = [
   { key: 'BUTLER SINK', label: 'Sink (butler)', row: 'floor', slotType: 'appliance', applianceType: 'sink', defaultWidthMm: 900, widthsMm: [600, 800, 900] },
   { key: 'DISHWASHER DOOR', label: 'Dishwasher', row: 'floor', slotType: 'appliance', applianceType: 'dishwasher', defaultWidthMm: 600, widthsMm: [600] },
   { key: 'BIN OR PULL OUT', label: 'Bin / pull-out', row: 'floor', slotType: 'base', defaultWidthMm: 600, widthsMm: [300, 500, 600] },
-  { key: 'SPICE PULL OUT', label: 'Spice pull-out', row: 'floor', slotType: 'base', defaultWidthMm: 150, widthsMm: [150, 200, 300] },
+  { key: 'SPICE PULL OUT', label: 'Spice pull-out', row: 'floor', slotType: 'base', defaultWidthMm: 200, widthsMm: [200, 300] },
+  { key: 'TRAY & CHOPPING BOARD', label: 'Chopping board & tray', row: 'floor', slotType: 'base', defaultWidthMm: 200, widthsMm: [200, 300, 400] },
   // --- Floor: tall ---
   { key: 'BUILT IN OVEN', label: 'Oven housing', row: 'floor', slotType: 'tall', applianceType: 'oven', defaultWidthMm: 600, widthsMm: [600] },
   { key: 'FRIDGE', label: 'Fridge unit', row: 'floor', slotType: 'tall', applianceType: 'fridge', defaultWidthMm: 600, widthsMm: [600, 900] },

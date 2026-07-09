@@ -6,6 +6,9 @@ import react from '@vitejs/plugin-react'
 // (rolldown) and Vitest's bundled Vite.
 export default defineConfig({
   plugins: [react()],
+  // GitHub Pages serves a project site under /<repo-name>/, so the built asset
+  // URLs must be prefixed with that subpath. Local `vite dev` stays at root.
+  base: process.env.GITHUB_ACTIONS ? '/hwds-kitchen-visualiser/' : '/',
   build: {
     rollupOptions: {
       output: {

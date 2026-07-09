@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embed test — bare host page (simulates Shopify)</title>
+    <!-- Deliberately aggressive host-page CSS. If Shadow DOM isolation works,
+         NONE of this should affect the widget below. -->
+    <style>
+      * { font-family: 'Comic Sans MS', cursive; }
+      body { margin: 0; background: #20262e; color: #fff; }
+      button { background: hotpink !important; color: yellow !important; border: 3px dashed lime !important; }
+      h1 { color: red; }
+      .host-banner { padding: 16px 24px; border-bottom: 4px solid hotpink; }
+    </style>
+  </head>
+  <body>
+    <div class="host-banner">
+      <h1>Pretend Shopify storefront</h1>
+      <p>The widget below is mounted into a bare &lt;div&gt;. Its styling must be
+        immune to this page's CSS (Shadow DOM), and the price/drawing must work
+        with no backend.</p>
+    </div>
+
+    <!-- This is the ONLY integration surface a host page needs. -->
+    <div id="hwds-kitchen-visualiser" data-currency="ZAR"></div>
+    <script type="module" src="./assets/kitchen-visualiser.js"></script>
+  </body>
+</html>
